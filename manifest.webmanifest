@@ -1,0 +1,33 @@
+{
+  "name": "EduTale — povestea copilului tău",
+  "short_name": "EduTale",
+  "description": "Carte ilustrată personalizată și ghidul părintelui, pentru obiceiuri sănătoase la copii de 2–8 ani.",
+  "lang": "ro",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF3E8",
+  "theme_color": "#2B2723",
+  "categories": ["education", "books", "parenting"],
+  "icons": [
+    {
+      "src": "pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
