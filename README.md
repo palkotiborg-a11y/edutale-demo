@@ -1,10 +1,10 @@
-﻿# EduTale â€” demo web
+﻿# EduTale — demo web
 
-Prototipul aplicaÈ›iei: carte ilustratÄƒ personalizatÄƒ (mama/tata Â· fatÄƒ/bÄƒiat) + ghidul pÄƒrintelui.
-Pagina e statitÄƒ, fÄƒrÄƒ build step; se poate instala pe telefon (PWA) È™i merge È™i offline dupÄƒ prima vizitÄƒ.
+Prototipul aplicației: carte ilustrată personalizată (mama/tata · fată/băiat) + ghidul părintelui.
+Pagina e statită, fără build step; se poate instala pe telefon (PWA) și merge și offline după prima vizită.
 
-- `index.html` â€” aplicaÈ›ia (o singurÄƒ paginÄƒ, CSS + JS inline)
-- `assets/` â€” ilustraÈ›iile demo (lot demonstrativ)
-- `manifest.webmanifest`, `sw.js`, `pwa/` â€” instalare pe telefon + cache offline
+- `index.html` — aplicația (o singură pagină, CSS + JS inline)
+- `assets/` — ilustrațiile demo (lot demonstrativ)
+- `manifest.webmanifest`, `sw.js`, `pwa/` — instalare pe telefon + cache offline
 
-IlustraÈ›iile sunt un lot demonstrativ, nu lotul final de producÈ›ie.
+Ilustrațiile sunt un lot demonstrativ, nu lotul final de producție.
