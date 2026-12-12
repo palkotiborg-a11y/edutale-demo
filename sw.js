@@ -1,7 +1,7 @@
 /* EduTale — service worker minim, ca pagina să meargă și fără rețea (instalată pe telefon).
    Strategie: precache pentru schelet + ilustrații, cache-first cu reîmprospătare în fundal. */
 
-const VERSION = 'edutale-v1';
+const VERSION = 'edutale-v2';   // v2: coperta fără emblema de brand (R21)
 const SHELL = [
   './',
   './index.html',
