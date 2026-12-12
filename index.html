@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="utf-8">
@@ -36,6 +36,10 @@
   --t-foot:clamp(64px,11vw,150px);
   --pad:clamp(16px,4vw,32px);
   --step:clamp(72px,8.5vw,132px);
+  /* Plăcile de ilustrație: rază de 14px, aceeași în ecran și în tipar (14px la 706px),
+     plus o profunzime discretă — umbră moale dedesubt + highlight pe muchia de sus. */
+  --media-radius:14px;
+  --media-depth:0 30px 52px -34px rgba(43,39,35,.55),0 7px 16px -10px rgba(43,39,35,.32),inset 0 1px 0 rgba(255,255,255,.32);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -72,7 +76,8 @@ h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;line-heigh
 .blank input::placeholder{color:var(--muted)}
 .blank:focus-within{background:#E4D4BC}
 .cover figure{flex:1;min-height:0;margin:18px 0 0;overflow:hidden}
-.cover figure img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:2px}
+.cover figure img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:var(--media-radius);
+  box-shadow:var(--media-depth)} /* taste-skill-ignore: profunzimea plăcii de ilustrație — DESIGN.md §4.4 */
 .cover-meta{font-size:13px;color:var(--muted);margin-top:14px}
 .hero-copy{max-width:33ch}
 .lede{font-family:var(--f-story);font-size:19px;line-height:1.55}
@@ -101,7 +106,8 @@ h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;line-heigh
 .show{background:var(--white);padding:var(--step) 0}
 .show-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .frame{position:relative;align-self:center}
-.frame img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px;transition:opacity .24s ease}
+.frame img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--media-radius);transition:opacity .24s ease;
+  box-shadow:var(--media-depth)} /* taste-skill-ignore: aceeași placă de ilustrație ca în copertă */
 .frame img.swap{opacity:.3}
 .frame figcaption{margin-top:14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .tabs{display:flex;gap:26px}
@@ -131,8 +137,9 @@ h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;line-heigh
 .quote{font-family:var(--f-story);font-size:clamp(24px,2.6vw,34px);line-height:1.24;letter-spacing:-.01em;max-width:22ch}
 .colophon{background:var(--paper);color:var(--ink);width:min(100%,480px);padding:clamp(28px,4vw,40px) clamp(28px,4vw,40px) 72px;transform:rotate(1.4deg);justify-self:center;margin-bottom:-40px}
 .colophon h2{text-align:center;letter-spacing:-.03em}
-.tipin{margin-top:22px;overflow:hidden}
-.tipin img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;border-radius:2px}
+.tipin{margin-top:22px}
+.tipin img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;border-radius:var(--media-radius);
+  box-shadow:var(--media-depth)} /* taste-skill-ignore: aceeași placă, format 4/3 (imaginea dreptunghiulară) */
 .names{margin-top:22px;font-family:var(--f-story);font-size:19px;line-height:1.5;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
 .names .tlink{font:inherit;padding:3px 6px;border-radius:2px}
 .names .tlink:hover{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:2px}
@@ -144,7 +151,8 @@ h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;line-heigh
 .price-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,80px);align-items:start}
 .price-grid p{margin-top:22px;max-width:30ch}
 .price-left figure{margin-top:34px}
-.price-left figure img{width:100%;max-width:300px;aspect-ratio:1/1;object-fit:cover;object-position:50% 32%;border-radius:2px}
+.price-left figure img{width:100%;max-width:300px;aspect-ratio:1/1;object-fit:cover;object-position:50% 32%;border-radius:var(--media-radius);
+  box-shadow:var(--media-depth)} /* taste-skill-ignore: aceeași placă de ilustrație */
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
 .grp{font-family:var(--f-display);font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:16px}
 .col2 .grp{margin-top:44px}
@@ -212,7 +220,8 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
 .field input,.field select{font:inherit;font-size:19px;background:var(--white);border:0;border-radius:3px;padding:13px 14px;color:var(--ink);min-width:220px}
 .field select{min-width:120px}
 .reader{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
-.reader figure img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.reader figure img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--media-radius);
+  box-shadow:var(--media-depth)} /* taste-skill-ignore: placa din cititorul poveștii */
 .reader h4{font-family:var(--f-display);font-size:19px;font-weight:800;letter-spacing:-.01em;margin:0}
 .meta{font-size:13px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
 .story-text{font-family:var(--f-story);font-size:19px;line-height:1.62;margin-top:18px;max-width:42ch}
