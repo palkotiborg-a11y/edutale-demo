@@ -22,6 +22,10 @@ CE POȚI ÎNCERCA
   • Cele 13 teme schimbă paleta, emblema decorului și misiunea afișată. În demo, ilustrațiile rămân cele
     ale temei „Micii Supereroi” (singura ilustrată în lotul de producție); în pachetul comandat tema ar
     schimba și ilustrațiile. Poți combina ?problem=furia&tema=atelierul-robo.
+  • La „Prețuri” poți bifa oricâte dintre cele 12 pachete vrei: 3 pachete au 10% reducere, 6 au 20%,
+    9 au 30%, iar toate cele 12 au 40%. Reducerea se aplică la totalul pachetelor alese; mesajul „mai
+    alegi x pachete…” și totalul de plată se văd permanent, iar previzualizarea poveștii rămâne separată
+    în „Alege lupta”. În demo nu se trimite nicio comandă: butonul „Trimite feedback” doar deschide e-mailul.
   • Butonul „Trimite feedback” din secțiunea de preț deschide e-mailul către autor — spune-i ce ai observat.
 
 CE SĂ NE SPUI (cât de concret poți)

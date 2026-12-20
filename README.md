@@ -2,6 +2,7 @@
 
 Demo-ul aplicaÈ›iei: poveÈ™ti ilustrate personalizate (mama/tata Â· fatÄƒ/bÄƒiat) + ghidul pÄƒrintelui.
 Aici sunt deschise toate cele 12 poveÈ™ti (10 scene fiecare), toate cele 13 teme È™i ghidul complet.
+La â€žPreÈ›uriâ€ poÈ›i bifa mai multe pachete: reducerea se aplicÄƒ automat la total (3â†’10%, 6â†’20%, 9â†’30%, 12â†’40%).
 Este un demo pentru feedback: nu se trimit comenzi È™i nu se face nicio platÄƒ.
 
 Pagina e staticÄƒ, fÄƒrÄƒ build step; se poate instala pe telefon (PWA) È™i merge È™i offline dupÄƒ prima vizitÄƒ.

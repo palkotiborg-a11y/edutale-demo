@@ -3,7 +3,7 @@
    reîmprospătare în fundal. Scenele 3–10 (fișierele <id>-rest.js) nu sunt necesare cititorului
    obișnuit (fragmentul se oprește la scena 2); se pun în cache dacă sunt cerute. */
 
-const VERSION = 'edutale-v10';  // v10: restructurare logică (alegere → poveste → instrucțiuni generale); înlocuiește cache-ul v9
+const VERSION = 'edutale-v11';  // v11: pachete multiple cu reduceri pe volum și total permanent; înlocuiește cache-ul v10
 const SHELL = [
   './',
   './index.html',
