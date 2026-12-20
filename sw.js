@@ -3,7 +3,7 @@
    reîmprospătare în fundal. Scenele 3–10 (fișierele <id>-rest.js) nu sunt necesare cititorului
    obișnuit (fragmentul se oprește la scena 2); se pun în cache dacă sunt cerute. */
 
-const VERSION = 'edutale-v11';  // v11: pachete multiple cu reduceri pe volum și total permanent; înlocuiește cache-ul v10
+const VERSION = 'edutale-v12';  // v12: configurație dinamică a reducerilor (JSON + SSE); înlocuiește cache-ul v11
 const SHELL = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const SHELL = [
   './assets/fonts/schibsted-grotesk-normal-latin-ext-b73c42.woff2',
   './pwa/icon-192.png',
   './pwa/icon-512.png',
+  './assets/pricing-config.json',
   './assets/teme.js',
   './assets/povesti/periaj.js',
   './assets/povesti/masa.js',
@@ -60,7 +61,25 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Fluxul SSE rămâne direct către rețea; nu îl interceptăm și nu îl punem în cache.
+  if (url.pathname.endsWith('/api/pricing/events')) return;
+  // Configurația reducerilor: network-first, ca o modificare din admin să fie preluată imediat.
+  if (url.pathname.endsWith('/api/pricing') || url.pathname.endsWith('/assets/pricing-config.json')) {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' })
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(VERSION).then((cache) => cache.put(request, copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => caches.match(request, { ignoreSearch: true }))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then((cached) => {

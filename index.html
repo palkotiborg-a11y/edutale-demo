@@ -6,6 +6,8 @@
 <title>EduTale · cartea de povești a copilului tău, plus pagina de părinte</title>
 <meta name="description" content="Cartea ilustrată în 10 scene cu numele copilului, pagina părintelui cu ce să spui și cardul cu cinci seri. Pachet de seară pentru copii de 2–8 ani.">
 <meta name="edutale-checkout-url" content="">
+<meta name="edutale-pricing-url" content="">
+<meta name="edutale-pricing-events-url" content="">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FBF6EC">
 <link rel="icon" href="pwa/icon-192.png" sizes="192x192" type="image/png">
@@ -926,12 +928,7 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
     <p class="sub">Un pachet digital costă 24,9 lei: cartea în 10 scene, pagina părintelui și cardul de 5 seri. Alegi oricâte dintre cele 12 povești, iar reducerea se aplică la totalul pachetelor alese.</p>
 <div class="offer rv" style="--i:2">
       <div class="bundle-pick">
-        <ol class="tiers" aria-label="Reducerile pe număr de pachete">
-          <li class="tier" data-prag="3"><strong>-10%</strong><span>3 pachete</span></li>
-          <li class="tier" data-prag="6"><strong>-20%</strong><span>6 pachete</span></li>
-          <li class="tier" data-prag="9"><strong>-30%</strong><span>9 pachete</span></li>
-          <li class="tier" data-prag="12"><strong>-40%</strong><span>toate cele 12</span></li>
-        </ol>
+        <ol class="tiers" id="pricingTiers" aria-label="Reducerile pe număr de pachete"></ol>
         <div class="bundle-head">
           <h3>Alege pachetele</h3>
           <span class="bundle-count" id="pacheteCount">Niciun pachet ales</span>
@@ -1198,7 +1195,24 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
   /* ---- oferta: pachete independente de previzualizare, reduceri pe volum ----
      Prețurile sunt în bani (întregi), ca să nu apară erori de rotunjire. */
   var PRET_PACHET = 2490;
-  var PRAGURI = [{ nr:3, proc:10 }, { nr:6, proc:20 }, { nr:9, proc:30 }, { nr:12, proc:40 }];
+  var PRAGURI_IMPLICITE = [{ nr:3, proc:10 }, { nr:6, proc:20 }, { nr:9, proc:30 }, { nr:12, proc:40 }];
+  var PRAGURI = PRAGURI_IMPLICITE.slice();
+  var PRICING_META = { updatedAt:null, revision:0 };
+  function normalizeTiers(cfg){
+    var raw = cfg && Array.isArray(cfg.tiers) ? cfg.tiers : null;
+    if (!raw) return null;
+    var counts = [3, 6, 9, 12], out = [], last = -1;
+    for (var i = 0; i < counts.length; i++){
+      var found = null;
+      for (var j = 0; j < raw.length; j++) if (raw[j] && Number(raw[j].count) === counts[i]) { found = raw[j]; break; }
+      if (!found) return null;
+      var p = Number(found.percent);
+      if (!isFinite(p) || Math.floor(p) !== p || p < 0 || p > 100 || p < last) return null;
+      out.push({ nr:counts[i], proc:p });
+      last = p;
+    }
+    return out;
+  }
   function pretNumar(cents){ return (cents / 100).toFixed(2).replace('.', ','); }
   function pretLei(cents){ return pretNumar(cents) + ' lei'; }
   function reducerePentru(n){
@@ -1207,16 +1221,50 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
     return proc;
   }
   function urmatorulPrag(n){
-    for (var i = 0; i < PRAGURI.length; i++) if (PRAGURI[i].nr > n) return PRAGURI[i];
+    var proc = reducerePentru(n);
+    for (var i = 0; i < PRAGURI.length; i++) if (PRAGURI[i].nr > n && PRAGURI[i].proc > proc) return PRAGURI[i];
     return null;
   }
   function mesajUrmator(n){
+    var proc = reducerePentru(n);
     var next = urmatorulPrag(n);
-    if (!n) return 'Alege 3 pachete și vei beneficia de reducerea de 10%.';
-    if (!next) return 'Ai ales toate cele 12 pachete. Se aplică reducerea maximă de 40%.';
-    var diff = next.nr - n;
-    return 'Dacă mai alegi ' + diff + (diff === 1 ? ' pachet' : ' pachete') +
-      ', vei beneficia de reducerea de ' + next.proc + '%.';
+    if (!n){
+      if (!next) return 'Momentan nu există reduceri active.';
+      return 'Alege ' + next.nr + ' pachete și vei beneficia de reducerea de ' + next.proc + '%.';
+    }
+    if (next){
+      var diff = next.nr - n;
+      return 'Dacă mai alegi ' + diff + (diff === 1 ? ' pachet' : ' pachete') +
+        ', vei beneficia de reducerea de ' + next.proc + '%.';
+    }
+    if (n >= 12) return 'Ai ales toate cele 12 pachete. Se aplică reducerea de ' + proc + '%.';
+    return proc > 0 ? 'Ai atins reducerea maximă disponibilă pentru pachetele alese.' : 'Momentan nu există reduceri active.';
+  }
+  function deseneazaTrepte(){
+    var host = document.getElementById('pricingTiers');
+    if (!host) return;
+    host.textContent = '';
+    PRAGURI.forEach(function(t){
+      var li = document.createElement('li');
+      li.className = 'tier';
+      li.setAttribute('data-prag', String(t.nr));
+      var strong = document.createElement('strong'); strong.textContent = '-' + t.proc + '%';
+      var span = document.createElement('span'); span.textContent = t.nr === 12 ? 'toate cele 12' : t.nr + ' pachete';
+      li.appendChild(strong); li.appendChild(span);
+      host.appendChild(li);
+    });
+  }
+  function aplicaConfigPreturi(cfg){
+    var next = normalizeTiers(cfg);
+    if (!next) return false;
+    PRAGURI = next;
+    PRICING_META = {
+      updatedAt: cfg && cfg.updatedAt ? String(cfg.updatedAt) : null,
+      revision: cfg && Number.isInteger(cfg.revision) ? cfg.revision : 0
+    };
+    deseneazaTrepte();
+    if (typeof actualizeazaOferta === 'function') actualizeazaOferta();
+    return true;
   }
   function pacheteDinParams(q){
     var alese = (q.get('pachete') || '').split(','), out = [];
@@ -1659,6 +1707,7 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
     }
   }
   window.__applyCheckoutLink = function(){ actualizeazaOferta(); };
+  window.__edutaleAplicaPreturi = aplicaConfigPreturi;
   if (pacheteHost){
     state.pachete = pacheteDinParams(new URLSearchParams(location.search));
     buildPachete();
@@ -1673,8 +1722,9 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
     if (ctaComanda) ctaComanda.addEventListener('click', function(e){
       if (ctaComanda.getAttribute('aria-disabled') === 'true') e.preventDefault();
     });
+    deseneazaTrepte();
     actualizeazaOferta();
-  }
+  } else deseneazaTrepte();
 
   function buildPick(host, items, axis){
     items.forEach(function(it){
@@ -2002,6 +2052,11 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
     problema: function(){ return state.problema; },
     tema: function(){ return state.tema; },
     pachete: function(){ return state.pachete.slice(); },
+    preturi: function(){
+      return { tiers: PRAGURI.map(function(t){ return { count:t.nr, percent:t.proc }; }),
+        updatedAt: PRICING_META.updatedAt, revision: PRICING_META.revision };
+    },
+    aplicaPreturi: function(cfg){ return aplicaConfigPreturi(cfg); },
     poveste: function(){ return story(); },
     previzualizare: function(cerere){
       var id = cerere.problema, ins = cerere.insotitor || 'mama', per = cerere.personaj || 'baiat';
@@ -2108,6 +2163,44 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(function () { /* fără offline, restul merge */ });
   });
 }
+</script>
+<script>
+// Configurația dinamică a reducerilor: JSON-ul static ori, când pagina e servită de backend, API + SSE.
+(function(){
+  'use strict';
+  function meta(name){
+    var m = document.querySelector('meta[name="' + name + '"]');
+    return m ? (m.getAttribute('content') || '') : '';
+  }
+  var api = meta('edutale-pricing-url');
+  var events = meta('edutale-pricing-events-url');
+  var staticUrl = 'assets/pricing-config.json';
+  function aplica(cfg){
+    return window.__edutaleAplicaPreturi ? window.__edutaleAplicaPreturi(cfg) : false;
+  }
+  function incarca(url){
+    var sep = url.indexOf('?') === -1 ? '?' : '&';
+    return fetch(url + sep + 'ts=' + Date.now(), { cache:'no-store', headers:{ 'Accept':'application/json' } })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(aplica).catch(function(){ return false; });
+  }
+  if (location.protocol === 'file:' || typeof fetch !== 'function') return;
+  incarca(api || staticUrl);
+  if (api && events && 'EventSource' in window){
+    try {
+      var es = new EventSource(events);
+      es.addEventListener('pricing', function(e){
+        try { aplica(JSON.parse(e.data)); } catch (err) { /* mesaj invalid: păstrăm configurația curentă */ }
+      });
+    } catch (e) { /* fără SSE: rămâne configurația încărcată prin fetch */ }
+  }
+  if (!api){
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) incarca(staticUrl); });
+    setInterval(function(){ if (!document.hidden) incarca(staticUrl); }, 30000);
+  } else if (!('EventSource' in window)){
+    setInterval(function(){ if (!document.hidden) incarca(api); }, 15000);
+  }
+})();
 </script>
 <a class="to-top" id="toTop" href="#sus">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
