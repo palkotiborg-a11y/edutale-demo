@@ -85,6 +85,7 @@ h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.035em;line-heig
 /* ---------- bara ---------- */
 .bar{position:sticky;top:0;z-index:20;background:var(--ground);box-shadow:0 14px 30px -26px rgba(42,37,48,.55)} /* taste-skill-ignore: bara lipicioasa e overlay */
 .bar-in{display:flex;align-items:center;gap:clamp(10px,2vw,26px);min-height:64px}
+.menu-btn{display:none}
 .brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-family:var(--f-story);font-weight:600;font-size:21px;letter-spacing:-.02em}
 .brand svg{height:26px;width:auto;display:block}
 .nav{display:flex;gap:clamp(10px,1.8vw,24px);margin-left:auto;flex-wrap:wrap}
@@ -508,8 +509,9 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
   .cart-bar .btn{padding:0 16px}
 }
 @media (max-width:620px){
-  /* sub 620px cele cinci legături nu mai încap pe un rând: rămân în footer */
+  /* sub 620px cele cinci legături din bară nu mai încap pe un rând: meniul complet se deschide din butonul din stânga */
   .nav{display:none}
+  .menu-btn{display:inline-flex}
   .bar-in{flex-wrap:nowrap;padding:8px 0}
   .btn-sm{margin-left:auto}
   /* numele teoriei și nota ei stau una sub alta, ca să nu se înghesuie */
@@ -528,6 +530,10 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
   .cart-copy strong{font-size:20px}
   .cart-bar .btn{padding:0 14px;font-size:14px}
 }
+@media (max-width:359px){
+  /* pe telefoanele foarte înguste bara păstrează doar meniul și sigla; „Alege pachetele" rămâne în sertar */
+  .bar .btn-sm{display:none}
+}
 @media (prefers-reduced-motion:reduce){.chip{transition:none}}
 /* întoarcerea la început: apărut după primul ecran, lipit de marginea de jos */
 .to-top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:30;display:none;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:opacity .18s ease,transform .18s ease} /* taste-skill-ignore: buton flotant, fara umbra */
@@ -536,6 +542,24 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
 .js .to-top{display:inline-flex;opacity:0;transform:translateY(10px);pointer-events:none}
 .js .to-top.on{opacity:1;transform:none;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+
+/* ---------- meniul de pe telefon: buton în bară + sertar din stânga ---------- */
+.menu-btn{align-items:center;justify-content:center;width:44px;height:44px;margin-left:-8px;border-radius:999px;color:var(--ink);flex:none}
+.menu-btn:hover{background:var(--ground-2)}
+.menu-btn svg{width:22px;height:22px;display:block}
+.drawer{position:fixed;inset:0 auto 0 0;margin:0;width:min(320px,86vw);max-width:none;height:100%;max-height:none;padding:0;border:0;border-radius:0 22px 22px 0;background:var(--ground);color:var(--ink);overflow:hidden;box-shadow:0 30px 70px -30px rgba(29,25,34,.65)} /* taste-skill-ignore: sertarul de meniu e overlay */
+.drawer::backdrop{background:rgba(29,25,34,.55)}
+.drawer-in{display:flex;flex-direction:column;height:100%;padding:10px 22px calc(22px + env(safe-area-inset-bottom));overflow-y:auto}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding-bottom:8px}
+.drawer-title{font-family:var(--f-story);font-weight:600;font-size:23px;letter-spacing:-.02em}
+.drawer-close{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin-right:-10px;border-radius:999px;background:var(--ground-2);color:var(--ink)}
+.drawer-close:hover{background:var(--line)}
+.drawer-close svg{width:20px;height:20px}
+.drawer-nav{display:flex;flex-direction:column;margin-top:2px;margin-bottom:22px}
+.drawer-nav a{display:flex;align-items:center;min-height:52px;padding:10px;margin:0 -10px;border-radius:12px;font-family:var(--f-display);font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.drawer-nav a:hover{background:var(--ground-2);text-decoration:none}
+.drawer-cta{margin-top:auto;flex:none}
+html.meniu-deschis,html.meniu-deschis body{overflow:hidden}
 </style>
 </head>
 <body>
@@ -562,6 +586,9 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
 
 <header class="bar">
   <div class="shell bar-in">
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="menuDrawer" aria-expanded="false" aria-label="Deschide meniul">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
     <a class="brand" href="#sus" aria-label="EduTale, începutul paginii">
       <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
         <path d="M5 3h12.5L23 8.5V25H5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
@@ -1039,6 +1066,29 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
   </div>
 </footer>
 
+<!-- ============ MENIUL DE PE TELEFON (sertar din stânga) ============ -->
+<dialog class="drawer" id="menuDrawer" aria-label="Meniu">
+  <div class="drawer-in">
+    <div class="drawer-top">
+      <span class="drawer-title" aria-hidden="true">EduTale</span>
+      <button class="drawer-close" id="menuClose" type="button" aria-label="Închide meniul">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="Cuprinsul paginii">
+      <a href="#ce-primesti">Ce primești</a>
+      <a href="#pentru-ce">Pentru ce</a>
+      <a href="#carte">Cartea</a>
+      <a href="#seara">Cum funcționează</a>
+      <a href="#metoda">Cum se ține o seară</a>
+      <a href="#teorii">Teorii</a>
+      <a href="#preturi">Prețuri</a>
+      <a href="#intrebari">Întrebări</a>
+    </nav>
+    <a class="btn drawer-cta" href="#preturi">Alege pachetele</a>
+  </div>
+</dialog>
+
 <!-- totalul rămâne la vedere cât timp există pachete alese -->
 <div class="cart-bar" id="bundleBar" hidden aria-label="Totalul pachetelor alese">
   <div class="shell cart-bar-in">
@@ -1191,6 +1241,9 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
   var state = { nume:'Matei', insotitor:'mama', personaj:'baiat', varsta:'4',
     problema: PROBLEMS.length ? PROBLEMS[0].id : 'periaj', tema: TEME.length ? TEME[0].slug : '', pachete:[] };
   var sel = { insotitor:null, personaj:null };
+  /* numele implicit urmează eroul ales: băiat → Matei, fată → Maria. Un nume scris de părinte rămâne al lui. */
+  var NUME_IMPLICIT = { baiat:'Matei', fata:'Maria' };
+  var numeImplicit = true;
 
   /* ---- oferta: pachete independente de previzualizare, reduceri pe volum ----
      Prețurile sunt în bani (întregi), ca să nu apară erori de rotunjire. */
@@ -1483,6 +1536,8 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
   }
   function applyName(value, source){
     state.nume = value;
+    var curat = String(value).trim();
+    numeImplicit = !curat || curat === NUME_IMPLICIT.baiat || curat === NUME_IMPLICIT.fata;
     nameInputs.forEach(function(el){
       if (el !== source && el.value !== value) el.value = value;
       fitBlank(el);
@@ -1737,9 +1792,9 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
         Array.prototype.forEach.call(host.children, function(c){ c.setAttribute('aria-pressed', 'false'); });
         b.setAttribute('aria-pressed', 'true');
         sel[axis] = it.v;
-        state[axis] = it.v;
+        if (axis === 'personaj') schimbaPersonaj(it.v);
+        else { state[axis] = it.v; render(); }
         updateNext2();
-        render();
       });
       host.appendChild(b);
     });
@@ -1752,11 +1807,26 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
   function syncHeroPick(){
     heroOpts.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.hero === state.personaj)); });
   }
+  /* Schimbă eroul peste tot: copertă, titlu, text, plăci. Numele implicit (Matei/Maria) se schimbă
+     odată cu eroul; un nume scris de părinte rămâne neatins, doar gramatica i se potrivește. */
+  function schimbaPersonaj(gen){
+    if (gen !== 'baiat' && gen !== 'fata') return;
+    var altul = state.personaj !== gen;
+    state.personaj = gen;
+    if (altul && (numeImplicit || !String(state.nume || '').trim())){
+      numeImplicit = true;
+      state.nume = NUME_IMPLICIT[gen];
+      nameInputs.forEach(function(el){
+        if (el.value !== state.nume) el.value = state.nume;
+        fitBlank(el);
+      });
+    }
+    if ($('nameFlow')) $('nameFlow').placeholder = NUME_IMPLICIT[gen];
+    updateNext2();
+    render();
+  }
   heroOpts.forEach(function(b){
-    b.addEventListener('click', function(){
-      state.personaj = b.dataset.hero;
-      render();
-    });
+    b.addEventListener('click', function(){ schimbaPersonaj(b.dataset.hero); });
   });
 
   function updateNext2(){
@@ -1799,7 +1869,7 @@ footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 
     Array.prototype.forEach.call(document.querySelectorAll('#insotitorOpts .opt, #personajOpts .opt'), function(b){
       b.setAttribute('aria-pressed', 'false');
     });
-    $('nameFlow').value = state.nume || 'Matei';
+    $('nameFlow').value = state.nume || NUME_IMPLICIT[state.personaj] || 'Matei';
     fitBlank($('nameFlow'));
     updateNext2();
     syncProblems();
@@ -2231,6 +2301,51 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (history.replaceState) history.replaceState(null, '', '#sus');
   });
   update();
+})();
+</script>
+<script>
+// Meniul de pe telefon: sertarul din stânga, deschis din butonul din bară (sub 620px, unde legăturile se ascund).
+(function () {
+  'use strict';
+  var btn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('menuDrawer');
+  if (!btn || !drawer) return;
+  var root = document.documentElement;
+  function reset() {
+    btn.setAttribute('aria-expanded', 'false');
+    root.classList.remove('meniu-deschis');
+    btn.focus();
+  }
+  function deschide() {
+    if (drawer.open) return;
+    if (typeof drawer.showModal === 'function') drawer.showModal();
+    else drawer.setAttribute('open', '');
+    btn.setAttribute('aria-expanded', 'true');
+    root.classList.add('meniu-deschis');
+    var closeBtn = document.getElementById('menuClose');
+    if (closeBtn) closeBtn.focus();
+  }
+  function inchide() {
+    if (!drawer.open) return;
+    if (typeof drawer.close === 'function') drawer.close();
+    else { drawer.removeAttribute('open'); reset(); }
+  }
+  btn.addEventListener('click', deschide);
+  var closeBtn = document.getElementById('menuClose');
+  if (closeBtn) closeBtn.addEventListener('click', inchide);
+  // click pe fundalul întunecat (în afara sertarului) închide meniul
+  drawer.addEventListener('click', function (e) { if (e.target === drawer) inchide(); });
+  // Esc și închiderea din buton trec pe aici: starea butonului revine și focusul se întoarce pe el
+  drawer.addEventListener('close', reset);
+  drawer.querySelectorAll('.drawer-nav a, .drawer-cta').forEach(function (a) {
+    a.addEventListener('click', inchide);
+  });
+  if (window.matchMedia) {
+    var lat = window.matchMedia('(min-width: 621px)');
+    var laSchimbare = function () { if (lat.matches) inchide(); };
+    if (lat.addEventListener) lat.addEventListener('change', laSchimbare);
+    else if (lat.addListener) lat.addListener(laSchimbare);
+  }
 })();
 </script>
 

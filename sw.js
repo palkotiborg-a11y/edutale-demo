@@ -3,7 +3,7 @@
    reîmprospătare în fundal. Scenele 3–10 (fișierele <id>-rest.js) nu sunt necesare cititorului
    obișnuit (fragmentul se oprește la scena 2); se pun în cache dacă sunt cerute. */
 
-const VERSION = 'edutale-v12';  // v12: configurație dinamică a reducerilor (JSON + SSE); înlocuiește cache-ul v11
+const VERSION = 'edutale-v13';  // v13: meniul mobil în sertar + numele implicit urmează eroul ales; înlocuiește cache-ul v12
 const SHELL = [
   './',
   './index.html',
