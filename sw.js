@@ -1,18 +1,45 @@
 /* EduTale — service worker minim, ca pagina să meargă și fără rețea (instalată pe telefon).
-   Strategie: precache pentru schelet + ilustrații, cache-first cu reîmprospătare în fundal. */
+   Strategie: precache pentru schelet + datele tuturor poveștilor + ilustrații, cache-first cu
+   reîmprospătare în fundal. Scenele 3–10 (fișierele <id>-rest.js) nu sunt necesare cititorului
+   obișnuit (fragmentul se oprește la scena 2); se pun în cache dacă sunt cerute. */
 
-const VERSION = 'edutale-v2';   // v2: coperta fără emblema de brand (R21)
+const VERSION = 'edutale-v9';   // v9: toate cele 12 povești (?problem=<id>), toate temele, 480 de plăci
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './assets/noise.png',
+  './assets/ghid-parinte-fragment.pdf',
+  './assets/fonts/fonts.css',
+  './assets/fonts/fraunces-italic-latin-338b68.woff2',
+  './assets/fonts/fraunces-italic-latin-ext-f76ef4.woff2',
+  './assets/fonts/fraunces-normal-latin-368013.woff2',
+  './assets/fonts/fraunces-normal-latin-ext-ca9e51.woff2',
+  './assets/fonts/schibsted-grotesk-normal-latin-ad87c8.woff2',
+  './assets/fonts/schibsted-grotesk-normal-latin-ext-b73c42.woff2',
   './pwa/icon-192.png',
-  './pwa/icon-512.png'
+  './pwa/icon-512.png',
+  './assets/teme.js',
+  './assets/povesti/periaj.js',
+  './assets/povesti/masa.js',
+  './assets/povesti/somn.js',
+  './assets/povesti/baie.js',
+  './assets/povesti/jucarii.js',
+  './assets/povesti/impartire.js',
+  './assets/povesti/tranzitii.js',
+  './assets/povesti/gradinita.js',
+  './assets/povesti/teme.js',
+  './assets/povesti/ecran.js',
+  './assets/povesti/dimineata.js',
+  './assets/povesti/furia.js'
 ];
-const PLATES = [
+const PLATE_NAMES = [
   'cover', 'scena2', 'scena3', 'scena4', 'scena5',
   'scena6', 'scena7', 'scena8', 'scena9', 'scena10'
-].map((n) => `./assets/${n}.jpg`);
+];
+const CASTINGS = ['mama-baiat', 'mama-fata', 'tata-baiat', 'tata-fata'];
+const PROBLEMS = ['periaj', 'masa', 'somn', 'baie', 'jucarii', 'impartire', 'tranzitii', 'gradinita', 'teme', 'ecran', 'dimineata', 'furia'];
+const PLATES = PROBLEMS.flatMap((p) => CASTINGS.flatMap((c) => PLATE_NAMES.map((n) => `./assets/plates/${p}/${c}/${n}.jpg`)));
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

@@ -1,10 +1,16 @@
-﻿# EduTale — demo web
+﻿# EduTale â€” demo complet pentru feedback
 
-Prototipul aplicației: carte ilustrată personalizată (mama/tata · fată/băiat) + ghidul părintelui.
-Pagina e statită, fără build step; se poate instala pe telefon (PWA) și merge și offline după prima vizită.
+Demo-ul aplicaÈ›iei: poveÈ™ti ilustrate personalizate (mama/tata Â· fatÄƒ/bÄƒiat) + ghidul pÄƒrintelui.
+Aici sunt deschise toate cele 12 poveÈ™ti (10 scene fiecare), toate cele 13 teme È™i ghidul complet.
+Este un demo pentru feedback: nu se trimit comenzi È™i nu se face nicio platÄƒ.
 
-- `index.html` — aplicația (o singură pagină, CSS + JS inline)
-- `assets/` — ilustrațiile demo (lot demonstrativ)
-- `manifest.webmanifest`, `sw.js`, `pwa/` — instalare pe telefon + cache offline
+Pagina e staticÄƒ, fÄƒrÄƒ build step; se poate instala pe telefon (PWA) È™i merge È™i offline dupÄƒ prima vizitÄƒ.
 
-Ilustrațiile sunt un lot demonstrativ, nu lotul final de producție.
+- `index.html` â€” aplicaÈ›ia (o singurÄƒ paginÄƒ, CSS + JS inline)
+- `assets/povesti/` â€” textele poveÈ™tilor (din È™abloanele de producÈ›ie) È™i ghidurile
+- `assets/plates/` â€” cele 480 de ilustraÈ›ii web (12 poveÈ™ti Ã— 4 combinaÈ›ii Ã— 10 scene)
+- `assets/teme.js` â€” cele 13 teme (paletÄƒ, emblemÄƒ, misiune)
+- `manifest.webmanifest`, `sw.js`, `pwa/` â€” instalare pe telefon + cache offline
+- `CITESTE-MAINE.txt` â€” instrucÈ›iuni pentru testeri
+
+IlustraÈ›iile din demo sunt cele ale temei â€žMicii Supereroiâ€; Ã®n pachetul comandat tema schimbÄƒ È™i ilustraÈ›iile.

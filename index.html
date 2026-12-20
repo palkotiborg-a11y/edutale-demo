@@ -3,198 +3,333 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EduTale · cartea de povești a copilului tău</title>
-<meta name="description" content="Povești ilustrate personalizate și ghidul părintelui, pentru obiceiuri sănătoase la copii de 2–8 ani. Vezi povestea completă a lui Matei.">
+<title>EduTale · cartea de povești a copilului tău, plus pagina de părinte</title>
+<meta name="description" content="Cartea ilustrată în 10 scene cu numele copilului, pagina părintelui cu ce să spui și cardul cu cinci seri. Pachet de seară pentru copii de 2–8 ani.">
+<meta name="edutale-checkout-url" content="">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2B2723">
+<meta name="theme-color" content="#FBF6EC">
 <link rel="icon" href="pwa/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="pwa/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EduTale">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-normal-latin-ad87c8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-normal-latin-368013.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
-  --paper:#FAF3E8;      /* hârtia cărții */
-  --paper-2:#EEE2CF;    /* pas de ton pe hârtie */
-  --white:#FFFFFF;      /* paginile de odihnă */
-  --ink:#2B2723;        /* cerneala */
-  --ink-deep:#181411;   /* cerneala la apăsare */
-  --muted:#6E6459;      /* cerneala secundară */
-  --muted-2:#D3C9BA;    /* text secundar pe cerneală */
-  --accent:#C2404A;     /* coralul acțiunii */
+  /* suprafața: masa de seară */
+  --ground:#FBF6EC;
+  --ground-2:#F3EAD9;
+  --surface:#FFFDF8;
+  /* aliasuri istorice (dialogurile le folosesc) */
+  --paper:#FBF6EC;
+  --paper-2:#F3EAD9;
+  --white:#FFFDF8;
+  /* cerneala */
+  --ink:#2A2530;
+  --ink-deep:#1D1922;
+  --muted:#5A5347;
+  --muted-2:#D3C9BA;
+  /* accentul: doar CTA, focus, un cuvânt */
+  --accent:#C2404A;
   --accent-2:#A83641;
-  --butter:#F6E3B4;     /* foaie caldă */
-  --sage:#BFD8BD;       /* foaie de creștere */
+  /* foile colorate: maxim una pe secțiune */
+  --butter:#F6E3B4;
+  --sage:#CFE0C9;
+  --sky:#CFE3EE;
+  --dusk:#33324F;
+  --line:#E7DCC8;
+  /* muchiile plăcuțelor 3D (cu un ton mai închis decât fața) */
+  --butter-edge:#DFC48A;
+  --sage-edge:#A8C5A0;
+  --sky-edge:#A6C6D8;
+  /* tipografie */
   --f-display:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-text:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-story:"Fraunces",Georgia,"Times New Roman",serif;
-  --t-h2:clamp(30px,3.2vw,44px);
-  --t-display:clamp(38px,4.8vw,68px);
-  --t-foot:clamp(64px,11vw,150px);
+  --t-h2:clamp(28px,3.1vw,44px);
+  --t-display:clamp(30px,3.6vw,48px);
+  --t-foot:clamp(56px,9vw,120px);
   --pad:clamp(16px,4vw,32px);
-  --step:clamp(72px,8.5vw,132px);
-  /* Plăcile de ilustrație: rază de 14px, aceeași în ecran și în tipar (14px la 706px),
-     plus o profunzime discretă — umbră moale dedesubt + highlight pe muchia de sus. */
-  --media-radius:14px;
-  --media-depth:0 30px 52px -34px rgba(43,39,35,.55),0 7px 16px -10px rgba(43,39,35,.32),inset 0 1px 0 rgba(255,255,255,.32);
+  --step:clamp(64px,7.4vw,112px);
+  /* plăcile: rază 20px, aceeași proporție în tipar (2,8% din latura scurtă) */
+  --media-radius:20px;
+  --media-radius-s:14px;
+  --media-depth:0 28px 48px -30px rgba(42,37,48,.40),0 6px 14px -8px rgba(42,37,48,.20),inset 0 1px 0 rgba(255,255,255,.55);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-text);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-text);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
-h1,h2,h3,p,ul,figure,blockquote{margin:0}
-ul{padding:0;list-style:none}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
 a{color:inherit;text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:2px}
+a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;line-height:.98;font-size:var(--t-h2)}
+h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:var(--t-h2)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-::selection{background:var(--ink);color:var(--paper)}
-.shell{width:min(1240px,calc(100% - var(--pad)*2));margin-inline:auto}
+::selection{background:var(--ink);color:var(--ground)}
+.shell{width:min(1180px,calc(100% - var(--pad)*2));margin-inline:auto;position:relative;z-index:1}
+/* sari la conținut: ascuns până la primul Tab */
+.skip{position:absolute;left:10px;top:-60px;z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:0 0 10px 10px;background:var(--ink);color:var(--ground);font-weight:600;font-size:15px}
+.skip:focus{top:0}
 
-/* ---------- HERO: coperta ---------- */
-.hero{background:var(--ink);color:var(--paper);padding-bottom:clamp(56px,7vw,104px)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0}
-.mark{font-weight:800;font-size:17px;letter-spacing:-.02em}
-.bar .links{display:flex;gap:clamp(14px,2.2vw,32px);flex-wrap:wrap}
-.bar .links a{font-size:17px;font-weight:600;color:var(--muted-2)}
-.bar .links a:hover{color:var(--paper);text-decoration:none}
-.hero-grid{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.cover{position:relative;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);padding:24px 24px 20px 38px;border-radius:4px;--ch:min(78svh,620px);height:var(--ch);width:min(100%,calc(var(--ch) * 0.714));justify-self:start}
-.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:13px;background:var(--paper-2);border-radius:4px 0 0 4px}
-.imprint{font-family:var(--f-display);font-weight:800;font-size:17px;letter-spacing:-.02em}
-.cover h1{font-family:var(--f-display);font-weight:800;letter-spacing:-.045em;line-height:.94;font-size:var(--t-display)}
-.cover-name{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
-.cover-name label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.cover-name .blank{height:1.55em;padding:0 .18em}
-.cover-name input{width:6em}
-.blank{display:inline-flex;align-items:center;background:var(--paper-2);border-radius:8px;height:1em;padding:0 .1em;vertical-align:-.04em}
-.blank input{font:inherit;letter-spacing:inherit;line-height:1;color:var(--ink);background:none;border:0;outline:none;padding:0;width:3.5em}
-.blank input::placeholder{color:var(--muted)}
-.blank:focus-within{background:#E4D4BC}
-.cover figure{flex:1;min-height:0;margin:18px 0 0;overflow:hidden}
-.cover figure img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:var(--media-radius);
-  box-shadow:var(--media-depth)} /* taste-skill-ignore: profunzimea plăcii de ilustrație — DESIGN.md §4.4 */
-.cover-meta{font-size:13px;color:var(--muted);margin-top:14px}
-.hero-copy{max-width:33ch}
-.lede{font-family:var(--f-story);font-size:19px;line-height:1.55}
-.btn{display:inline-flex;align-items:center;justify-content:center;margin-top:32px;height:56px;padding:0 34px;border-radius:999px;background:var(--accent);color:var(--paper);font-weight:600;font-size:17px;transition:background .18s ease,transform .18s ease}
-.btn:hover{background:var(--accent-2)}
+/* ---------- fundalul: hârtia, semnele, granulația ---------- */
+.bg{position:fixed;inset:0;z-index:-3;background:var(--ground)}
+.bg-sym{position:fixed;inset:0;z-index:-1;color:var(--ink);opacity:.07;pointer-events:none;width:100%;height:100%}
+.bg-grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;background:url("assets/noise.png") repeat}
+
+/* ---------- bara ---------- */
+.bar{position:sticky;top:0;z-index:20;background:var(--ground);box-shadow:0 14px 30px -26px rgba(42,37,48,.55)} /* taste-skill-ignore: bara lipicioasa e overlay */
+.bar-in{display:flex;align-items:center;gap:clamp(10px,2vw,26px);min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-family:var(--f-story);font-weight:600;font-size:21px;letter-spacing:-.02em}
+.brand svg{height:26px;width:auto;display:block}
+.nav{display:flex;gap:clamp(10px,1.8vw,24px);margin-left:auto;flex-wrap:wrap}
+.nav a{font-size:15.5px;font-weight:600;color:var(--ink);opacity:.78}
+.nav a:hover{opacity:1;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--accent);color:var(--surface);font-weight:600;font-size:16px;transition:background .18s ease,transform .18s ease}
+.btn:hover{background:var(--accent-2);text-decoration:none}
 .btn:active{transform:translateY(1px)}
-.fine{font-size:13px;color:var(--muted-2);margin-top:16px}
+.btn-sm{min-height:44px;padding:0 18px;font-size:15px;margin-left:6px}
+.btn-ink{background:var(--ink);color:var(--ground)}
+.btn-ink:hover{background:var(--ink-deep)}
 
-/* ---------- CUM FUNCȚIONEAZĂ: bonul ---------- */
-.how{background:var(--butter);padding:var(--step) 0}
-.how-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
-.how p{margin-top:22px;max-width:30ch}
-.slip{
-  background:var(--white);padding:30px 30px 44px;width:min(100%,440px);justify-self:end;border-radius:3px 3px 0 0;
-  clip-path:polygon(0 0,100% 0,100% 100%,91.6667% calc(100% - 9px),83.3333% 100%,75% calc(100% - 9px),66.6667% 100%,58.3333% calc(100% - 9px),50% 100%,41.6667% calc(100% - 9px),33.3333% 100%,25% calc(100% - 9px),16.6667% 100%,8.3333% calc(100% - 9px),0 100%);
+/* ---------- hero ---------- */
+.hero{padding:clamp(36px,5vw,64px) 0 clamp(40px,5.5vw,76px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.motto{font-family:var(--f-story);font-weight:600;font-size:clamp(32px,4.3vw,58px);line-height:1.03;letter-spacing:-.02em;max-width:23ch}
+.lede{font-family:var(--f-story);font-size:19px;line-height:1.5;color:var(--ink);margin-top:20px;max-width:40ch}
+.pitch{margin-top:14px;color:var(--muted);max-width:44ch;font-size:16.5px}
+.trust{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;font-size:15.5px;color:var(--accent)}
+.hero-act{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.act-note{font-size:13.5px;color:var(--muted)}
+
+/* pachetul: cartea + ghidul + cardul */
+.pack{position:relative;width:min(100%,440px);margin-left:auto;padding:0 0 84px 0}
+.pack-book{position:relative;z-index:3;background:var(--surface);padding:18px 18px 14px 30px;border-radius:6px 14px 14px 6px;
+  box-shadow:0 32px 60px -34px rgba(42,37,48,.5),0 8px 18px -12px rgba(42,37,48,.3); /* taste-skill-ignore: obiectul-carte are grosime, ca o placa de imagine (DESIGN.md §5) */
+  width:min(100%,318px);margin-left:auto}
+.pack-book::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:var(--ground-2);border-radius:6px 0 0 6px}
+.pack-book h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;line-height:.98;font-size:clamp(22px,2.2vw,30px)}
+.cover-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.name-hint{font-size:13px;color:var(--muted);margin-top:6px}
+.cover-name label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.cover-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cover-pick-label{font-size:13px;color:var(--muted)}
+.hero-opt{min-height:44px;padding:0 14px;border-radius:999px;background:var(--ground-2);font-size:14px;font-weight:600;transition:background .16s ease,color .16s ease}
+.hero-opt:hover{background:var(--line)}
+.hero-opt[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.blank{display:inline-flex;align-items:center;background:var(--ground-2);border-radius:8px;height:1.5em;padding:0 .14em;vertical-align:-.04em}
+.blank input{font:inherit;font-size:15px;letter-spacing:inherit;line-height:1;color:var(--ink);background:none;border:0;outline:none;padding:0;width:5.4em}
+.blank input::placeholder{color:var(--muted)}
+.blank:focus-within{background:#E9DCC4}
+.pack-book figure{margin:12px 0 0}
+.pack-book img{width:100%;aspect-ratio:1/1;max-height:300px;object-fit:cover;object-position:50% 38%;border-radius:var(--media-radius-s)}
+.pack-guide{position:absolute;left:0;bottom:8px;z-index:2;width:208px;background:var(--surface);border-radius:var(--media-radius-s);
+  padding:16px 16px 14px;transform:rotate(-2.4deg)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes floatp{0%,100%{transform:rotate(-2.4deg) translateY(0)}50%{transform:rotate(-2.4deg) translateY(-7px)}}
+  .pack-guide{animation:floatp 9s ease-in-out infinite}
 }
-.slip h3{font-family:var(--f-display);font-size:19px;font-weight:800;letter-spacing:-.01em}
-.slip .slip-sub{font-size:13px;color:var(--muted);margin-top:4px}
-.slip ul{margin-top:24px}
-.slip li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;font-size:19px}
-.slip .val{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-.slip .total{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px -30px 0;padding:13px 30px;background:var(--ink);color:var(--paper);font-size:17px;font-weight:600}
-.slip .total span:first-child{flex:1}
+.pack-guide .gk{font-size:13px;font-weight:600;color:var(--muted)}
+.pack-guide .gt{font-family:var(--f-story);font-size:15px;line-height:1.2;margin-top:6px}
+.pack-guide .gl{margin-top:9px;display:grid;gap:5px}
+.pack-guide .gl i{display:block;height:2px;background:var(--line);border-radius:2px}
+.pack-guide .gl i:nth-child(2){width:86%}
+.pack-guide .gl i:nth-child(3){width:70%}
+.pack-card{position:absolute;right:2px;bottom:0;z-index:4;width:150px;background:var(--butter);border-radius:var(--media-radius-s);
+  padding:12px;transform:rotate(3deg)}
+.pack-card .ck{font-size:13px;font-weight:700;line-height:1.2}
+.pack-card .cs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.pack-card .cs b{display:block;aspect-ratio:1;border:1.4px solid rgba(42,37,48,.55);border-radius:4px}
 
-/* ---------- SHOWCASE: pagina deschisă ---------- */
-.show{background:var(--white);padding:var(--step) 0}
-.show-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+/* ---------- secțiuni ---------- */
+.band{padding:var(--step) 0}
+.band-2{background:var(--ground-2)}
+.band-paper{background:var(--surface)}
+
+.band h2 + .sub{margin-top:14px;color:var(--muted);max-width:52ch}
+
+/* ce primești */
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,36px);margin-top:34px}
+.kit article{border-top:2px solid var(--ink);padding-top:16px}
+
+.kit h3{font-family:var(--f-display);font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.kit p{margin-top:8px;color:var(--muted);font-size:16px}
+.kit-link{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-weight:600;
+  text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:2px}
+.kit-note{margin-top:30px;font-family:var(--f-story);font-size:19px;color:var(--ink)}
+
+/* pentru ce: plăci pătrate 3D, cu imagine deasupra textului (cerute de director; DESIGN.md §7.8) */
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:26px}
+.chip{--tile:var(--ground-2);--tile-edge:var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:1/1;padding:14px 10px;border-radius:24px;background:var(--tile);color:var(--ink);font-size:15px;font-weight:700;line-height:1.15;text-align:center;letter-spacing:-.01em;text-decoration:none;box-shadow:0 6px 0 var(--tile-edge); /* taste-skill-ignore: plăci 3D, cerință explicită (DESIGN.md §7.8) */ transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease,background .16s ease,color .16s ease}
+.chip.t23{--tile:var(--butter);--tile-edge:var(--butter-edge)}
+.chip.t35{--tile:var(--sage);--tile-edge:var(--sage-edge)}
+.chip.t58{--tile:var(--sky);--tile-edge:var(--sky-edge)}
+.chip:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--tile-edge); /* taste-skill-ignore: muchia 3D a plăcii */ text-decoration:none}
+.chip:active{transform:translateY(4px);box-shadow:0 2px 0 var(--tile-edge); /* taste-skill-ignore: apăsarea 3D a plăcii */}
+.chip[aria-pressed="true"],.chip[aria-current="true"]{background:var(--ink);color:var(--ground);--tile-edge:var(--ink-deep)}
+.chip-art{display:grid;place-items:center;width:68%;aspect-ratio:1/1;border-radius:16px;background:var(--surface);flex:none}
+.chip-art svg{width:78%;height:78%;display:block}
+.chip-art .ln{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chip-art .fl{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chip-art .ac{fill:var(--accent)}
+.chip-art .bu{fill:var(--butter)}
+.chip-art .sa{fill:var(--sage)}
+.chip-art .sk{fill:var(--sky)}
+.chip-art .wh{fill:var(--surface)}
+.chip-art .dk{fill:var(--dusk)}
+.chip-label{display:block}
+.pick-line{margin-top:22px;font-family:var(--f-story);font-size:19px;line-height:1.5;min-height:2.9em;max-width:56ch}
+.pick-line b{font-weight:600}
+/* tema aleasă: emblema, numele și misiunea (paleta vine din assets/teme.js pe :root) */
+.tema-emblem{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--butter);color:var(--ink);flex:none;transition:background .18s ease}
+.tema-emblem svg{width:17px;height:17px;display:block}
+.tema-acum{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted)}
+.tema-acum b{color:var(--ink);font-weight:600}
+.tema-nota{display:flex;align-items:flex-start;gap:8px;margin-top:14px;font-size:15px;line-height:1.5;color:var(--muted);max-width:44ch}
+.tema-nota b{color:var(--ink);font-weight:600}
+.tema-nota .tema-emblem{margin-top:1px}
+
+/* cum se întâmplă seara */
+.clock{margin-top:30px}
+.clock li{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:baseline;padding:14px 0}
+.clock .t{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.clock .d{color:var(--muted)}
+.honest{margin-top:22px;font-size:15px;color:var(--muted);max-width:56ch}
+
+/* showcase */
+.show-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:start;margin-top:30px}
 .frame{position:relative;align-self:center}
-.frame img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--media-radius);transition:opacity .24s ease;
-  box-shadow:var(--media-depth)} /* taste-skill-ignore: aceeași placă de ilustrație ca în copertă */
+.frame img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--media-radius);transition:opacity .24s ease;box-shadow:var(--media-depth)} /* taste-skill-ignore: placa de ilustrație */
 .frame img.swap{opacity:.3}
 .frame figcaption{margin-top:14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* celelalte scene, ca niște clișee puse pe masă */
+.prints{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;align-items:start}
+.prints img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--media-radius-s);box-shadow:none;transform-origin:50% 60%}
+.prints img:nth-child(1){transform:rotate(-1.7deg)}
+.prints img:nth-child(2){transform:translateY(-4px)}
+.prints img:nth-child(3){transform:rotate(1.3deg)}
 .tabs{display:flex;gap:26px}
-.tab{font-size:17px;font-weight:600;color:var(--muted);padding:0 0 9px;border-bottom:3px solid transparent;transition:color .18s ease}
+.tab{font-size:16px;font-weight:600;color:var(--muted);padding:0 0 9px;border-bottom:3px solid transparent;transition:color .18s ease}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 .tab:hover{color:var(--ink)}
-.show h2{margin-top:26px}
-.desc{margin-top:16px;max-width:34ch}
-.index{margin-top:28px}
-.index li + li{margin-top:1px}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;text-align:left;padding:11px 12px;font-size:19px;border-radius:3px;transition:background .18s ease,transform .18s ease}
-.row:hover,.row:focus-visible{background:var(--paper)}
-.row[aria-current="true"]{background:var(--paper-2);font-weight:600}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
-.cell{display:flex;align-items:center;justify-content:center;height:72px;font-size:17px;font-weight:600;border-radius:3px;transition:background .18s ease,transform .18s ease}
+.show h2{margin-top:24px;font-size:clamp(26px,2.6vw,34px)}
+.desc{margin-top:14px;max-width:38ch;color:var(--muted)}
+.index{margin-top:24px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;text-align:left;padding:11px 12px;font-size:17px;border-radius:8px;transition:background .18s ease}
+.row:hover,.row:focus-visible{background:var(--ground-2)}
+.row[aria-current="true"]{background:var(--ground-2);font-weight:600}
+.row .sc{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.cell{display:flex;align-items:center;justify-content:center;min-height:60px;font-size:16px;font-weight:600;border-radius:10px;transition:background .18s ease,transform .18s ease}
 .cell:active{transform:translateY(1px)}
-.cell.solid{background:var(--ink);color:var(--paper)}
+.cell.solid{background:var(--ink);color:var(--ground)}
 .cell.solid:hover{background:var(--ink-deep)}
-.cell.quiet{background:var(--paper);color:var(--ink)}
-.cell.quiet:hover{background:var(--paper-2)}
+.cell.quiet{background:var(--ground-2);color:var(--ink)}
+.cell.quiet:hover{background:var(--line)}
 .mech .row{padding:13px 12px;align-items:start}
-.mech .row span{display:block;font-size:17px;color:var(--muted);margin-top:4px;font-weight:400}
+.mech .row span{display:block;font-size:16px;color:var(--muted);margin-top:4px;font-weight:400}
 
-/* ---------- DOVADĂ: colofonul ---------- */
-.proof{background:var(--ink);color:var(--paper);padding:var(--step) 0 0;overflow:hidden}
-.proof-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:start}
-.quote{font-family:var(--f-story);font-size:clamp(24px,2.6vw,34px);line-height:1.24;letter-spacing:-.01em;max-width:22ch}
-.colophon{background:var(--paper);color:var(--ink);width:min(100%,480px);padding:clamp(28px,4vw,40px) clamp(28px,4vw,40px) 72px;transform:rotate(1.4deg);justify-self:center;margin-bottom:-40px}
-.colophon h2{text-align:center;letter-spacing:-.03em}
-.tipin{margin-top:22px}
-.tipin img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;border-radius:var(--media-radius);
-  box-shadow:var(--media-depth)} /* taste-skill-ignore: aceeași placă, format 4/3 (imaginea dreptunghiulară) */
-.names{margin-top:22px;font-family:var(--f-story);font-size:19px;line-height:1.5;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
-.names .tlink{font:inherit;padding:3px 6px;border-radius:2px}
-.names .tlink:hover{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:2px}
-.names .dot{padding:0 .18em}
-.names-line{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
+/* teorii */
+.theories{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.tlist{display:grid}
+.tlist button{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;width:100%;text-align:left;padding:13px 8px;min-height:52px;border-radius:8px}
+.tlist button:hover{background:rgba(231,220,200,.35)}
+.tlist button[aria-pressed="true"]{background:var(--ground-2)}
+.tlist .tn{font-weight:600}
+.tlist .tc{font-size:13px;color:var(--muted)}
+.tpanel{background:var(--ground-2);border-radius:var(--media-radius);padding:clamp(22px,3vw,34px);min-height:280px}
+.tpanel h3{font-family:var(--f-story);font-weight:600;font-size:clamp(21px,2.2vw,27px);line-height:1.15;letter-spacing:-.01em}
+.tpanel .src{font-size:13px;color:var(--muted);margin-top:8px}
+.tpanel p{margin-top:14px;color:var(--ink)}
+.tpanel .where{margin-top:18px;font-size:15px;color:var(--muted);padding-top:2px}
 
-/* ---------- PREȚ: cuprinsul ---------- */
-.prices{padding:var(--step) 0;background:var(--paper)}
-.price-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,80px);align-items:start}
-.price-grid p{margin-top:22px;max-width:30ch}
-.price-left figure{margin-top:34px}
-.price-left figure img{width:100%;max-width:300px;aspect-ratio:1/1;object-fit:cover;object-position:50% 32%;border-radius:var(--media-radius);
-  box-shadow:var(--media-depth)} /* taste-skill-ignore: aceeași placă de ilustrație */
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
-.grp{font-family:var(--f-display);font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:16px}
-.col2 .grp{margin-top:44px}
-.col2 .grp:first-child{margin-top:0}
-.item{padding:13px 0}
-.item .line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:19px}
-.item .price{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-.item .note-sub{font-size:17px;color:var(--muted);margin-top:4px;max-width:34ch}
-.note{font-size:13px;color:var(--muted);margin-top:30px;max-width:52ch}
+/* metoda */
+.method{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4.5vw,64px);margin-top:30px;align-items:start}
+.method .body p{font-family:var(--f-story);font-size:18.5px;line-height:1.6;margin-top:16px;max-width:46ch}
+.method .body p:first-child{margin-top:0}
+.method .body b{font-weight:600}
+.mecs{display:grid;gap:0}
+.mecs article{padding:14px 0}
+.mecs h4{font-family:var(--f-display);font-size:16px;font-weight:800;letter-spacing:-.01em}
+.mecs .src{font-size:13px;color:var(--muted);margin-top:3px}
+.mecs .link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 
-/* ---------- CTA: fraza cu gol ---------- */
+/* ce nu face */
+.noface{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,44px);margin-top:30px}
+.noface li{padding:6px 0;color:var(--muted)}
+.noface li b{color:var(--ink);font-weight:600}
+
+/* prețuri: un singur produs (digital) + ilustrația în context */
+.prices{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3.2vw,44px);margin-top:32px;align-items:stretch}
+.price{background:var(--surface);border-radius:var(--media-radius);padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column}
+.price.primary{background:var(--ground-2)}
+.price h3{font-family:var(--f-display);font-size:18px;font-weight:800;letter-spacing:-.01em}
+.price .amount{font-family:var(--f-display);font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
+.price .amount small{font-size:14px;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:4px}
+.price ul{margin-top:14px;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+.price ul li{padding-left:16px;position:relative}
+.price ul li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.price .btn{margin-top:auto;min-height:48px;margin-top:22px}
+.price-context{display:flex;flex-direction:column;justify-content:center;gap:16px;margin:0}
+.price-device{background:var(--ink);border-radius:26px;padding:12px}
+.price-device img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 32%;border-radius:16px}
+.price-context figcaption{font-size:14.5px;line-height:1.5;color:var(--muted);max-width:46ch}
+.price-context figcaption b{color:var(--ink);font-weight:600}
+.fine{margin-top:22px;font-size:14px;color:var(--muted);max-width:62ch}
+
+/* faq */
+.faq{margin-top:26px}
+.faq details + details{margin-top:4px}
+.faq summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0;font-weight:600;cursor:pointer;min-height:52px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--muted);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 16px;color:var(--muted);max-width:68ch}
+
+/* cta final */
 .cta{background:var(--sage);padding:var(--step) 0}
-.cta-line{font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;line-height:1.06;font-size:clamp(30px,6vw,86px);max-width:none}
-.cta-blank{display:inline-flex;align-items:center;background:var(--paper);border-radius:8px;height:1.06em;padding:0 .1em;vertical-align:-.04em}
-.cta-blank input{font:inherit;letter-spacing:inherit;color:var(--ink);background:none;border:0;outline:none;padding:0;width:3.4em}
-.cta-blank:focus-within{background:var(--white)}
-.cta-word{display:inline-flex;align-items:center;background:var(--accent);color:var(--paper);border-radius:8px;height:1.06em;padding:0 .26em;font:inherit;font-weight:800;letter-spacing:-.02em;vertical-align:-.04em;transition:background .18s ease,transform .18s ease}
+.cta-line{font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;line-height:1.08;font-size:clamp(28px,5vw,74px)}
+.cta-blank{display:inline-flex;align-items:center;background:var(--ground);border-radius:10px;height:1.08em;padding:0 .12em;vertical-align:-.04em}
+.cta-blank input{font:inherit;letter-spacing:inherit;color:var(--ink);background:none;border:0;outline:none;padding:0;width:3.6em}
+.cta-blank:focus-within{background:var(--surface)}
+.cta-word{display:inline-flex;align-items:center;background:var(--accent);color:var(--surface);border-radius:10px;height:1.08em;padding:0 .28em;font:inherit;font-weight:800;letter-spacing:-.02em;vertical-align:-.04em;transition:background .18s ease,transform .18s ease}
 .cta-word:hover{background:var(--accent-2)}
 .cta-word:active{transform:translateY(1px)}
-.cta .fine{color:#3D493C;margin-top:24px;max-width:44ch}
+.cta .fine{color:#3D493C;margin-top:22px}
 
-/* ---------- FOOTER: spatele cărții ---------- */
-footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 clamp(28px,4vw,42px)}
-.foot-mark{font-family:var(--f-display);font-weight:800;letter-spacing:-.05em;line-height:.84;font-size:var(--t-foot)}
-.foot-line{font-size:17px;color:var(--muted-2);margin-top:28px}
-.foot-small{font-size:13px;color:var(--muted-2);margin-top:8px}
+/* footer: singurul bloc închis */
+footer{background:var(--ink);color:var(--ground);padding:clamp(44px,6vw,80px) 0 clamp(24px,3vw,36px)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.foot-mark{font-family:var(--f-display);font-weight:800;letter-spacing:-.05em;line-height:.86;font-size:var(--t-foot)}
+.author{margin-top:26px;max-width:52ch}
+.author .who{font-size:16px;line-height:1.5}
+.author .who b{font-weight:600}
+.author-mail{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--ground);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted-2);font-size:15px}
+.foot-links a:hover{color:var(--ground)}
+.foot-small{margin-top:18px;font-size:13px;color:var(--muted-2);max-width:44ch}
 
-/* ---------- Intrarea în scenă ---------- */
+/* intrarea în scenă */
 .js .rv{opacity:0;transition:opacity .46s ease;transition-delay:calc(var(--i,0) * 70ms)}
 .js .rv.in{opacity:1}
 @media (prefers-reduced-motion:no-preference){
-  .js .rv{transform:translateY(22px);transition:opacity .46s ease,transform .46s cubic-bezier(.2,.7,.3,1)}
+  .js .rv{transform:translateY(18px);transition:opacity .46s ease,transform .46s cubic-bezier(.2,.7,.3,1)}
   .js .rv.in{transform:none}
-  @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1)}}
-  .tipin img{animation:drift 20s ease-in-out infinite alternate}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{transform:none}
 }
 
 /* ---------- Cartea (dialog) ---------- */
-.book{width:min(1120px,94vw);max-height:92svh;padding:0;border:0;background:var(--paper);color:var(--ink);border-radius:4px;overflow:hidden}
-.book::backdrop{background:rgba(43,39,35,.74)}
-.book-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;background:var(--white)}
-.book-bar .imprint{font-size:17px}
+.book{width:min(1120px,94vw);max-height:92svh;padding:0;border:0;background:var(--paper);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(29,25,34,.6)} /* taste-skill-ignore: dialog = overlay */
+.book::backdrop{background:rgba(42,37,48,.72)}
+.book-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;background:var(--surface)}
+.book-bar .imprint{font-family:var(--f-story);font-weight:600;font-size:17px}
 .book-bar .status{font-size:13px;color:var(--muted)}
 .book-body{padding:clamp(20px,3vw,34px);overflow:auto;max-height:calc(92svh - 62px)}
 .book-body:focus{outline:none}
@@ -203,269 +338,615 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
 .pane .intro{margin-top:12px;max-width:52ch;color:var(--muted)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:22px}
 .opts.pair{max-width:520px}
-.opt{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;text-align:left;padding:13px 14px;font-size:17px;background:var(--white);border-radius:3px;transition:background .16s ease}
-.opt:hover{background:var(--paper-2)}
-.opt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.opt .band{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.opt[aria-pressed="true"] .band{color:var(--muted-2)}
+.opt{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;text-align:left;padding:13px 14px;font-size:16px;background:var(--surface);border-radius:8px;transition:background .16s ease}
+.opt:hover{background:var(--ground-2)}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.opt .ometa{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt[aria-pressed="true"] .ometa{color:var(--muted-2)}
+.opt[disabled]{background:transparent;color:var(--muted);cursor:default}
+.opt[disabled]:hover{background:transparent}
+.opt[disabled] .ometa{color:var(--muted)}
 .pane-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:26px}
-.tbtn{font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.tbtn{font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;min-height:44px;display:inline-flex;align-items:center}
 .tbtn[disabled]{color:var(--muted);text-decoration:none;cursor:default}
-.cell.btn-next{width:auto;height:56px;padding:0 30px;background:var(--accent);color:var(--paper);border-radius:999px}
-.cell.btn-next[disabled]{background:var(--paper-2);color:var(--muted);cursor:default}
+.cell.btn-next{width:auto;min-height:52px;padding:0 28px;background:var(--accent);color:var(--surface);border-radius:999px;border:0}
+.cell.btn-next:hover{background:var(--accent-2)}
+.cell.btn-next[disabled]{background:var(--ground-2);color:var(--muted);cursor:default}
 .fields{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
-.pick-label{font-size:17px;font-weight:600;margin-top:24px}
+.pick-label{font-size:16px;font-weight:600;margin-top:24px}
 .field{display:flex;flex-direction:column;gap:8px}
 .field label{font-size:13px;color:var(--muted)}
-.field input,.field select{font:inherit;font-size:19px;background:var(--white);border:0;border-radius:3px;padding:13px 14px;color:var(--ink);min-width:220px}
-.field select{min-width:120px}
-.reader{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
-.reader figure img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--media-radius);
-  box-shadow:var(--media-depth)} /* taste-skill-ignore: placa din cititorul poveștii */
-.reader h4{font-family:var(--f-display);font-size:19px;font-weight:800;letter-spacing:-.01em;margin:0}
-.meta{font-size:13px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
-.story-text{font-family:var(--f-story);font-size:19px;line-height:1.62;margin-top:18px;max-width:42ch}
+.field input,.field select{font:inherit;font-size:18px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:13px 14px;color:var(--ink);min-width:220px}
+.reader{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.reader figure{margin:0}
+.reader figure img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;box-shadow:var(--media-depth)} /* taste-skill-ignore: placa din cititor */
+.reader h4{font-family:var(--f-display);font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.03em}
+.reader .meta{font-size:13px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.story-text{font-family:var(--f-story);font-size:18px;line-height:1.6;margin-top:16px;max-width:42ch}
 .story-text p + p{margin-top:10px}
-.rd-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px}
-.guide h4{font-family:var(--f-display);font-size:19px;font-weight:800;letter-spacing:-.01em;margin-top:26px}
-.guide h4:first-child{margin-top:0}
-.guide p,.guide li{font-size:17px;margin-top:10px;max-width:62ch}
-.guide ul{margin-top:6px;padding-left:22px;list-style:disc}
-.guide li::marker{color:var(--muted)}
-.guide .rule{background:var(--butter);padding:16px 18px;margin-top:22px;border-radius:3px}
-
-/* ---------- fereastra mică a teoriei ---------- */
-.theory{width:min(560px,92vw);max-height:88svh;padding:0;border:0;background:var(--white);color:var(--ink);border-radius:4px;overflow:hidden}
-.theory::backdrop{background:rgba(43,39,35,.74)}
+.frag-note{margin-top:18px;font-size:15px;line-height:1.5;color:var(--muted);max-width:42ch}
+.frag-note b{color:var(--ink)}
+.guide .frag-note{max-width:52ch}
+.rd-nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.guide h4{font-family:var(--f-display);font-size:16px;font-weight:800;letter-spacing:-.01em;margin-top:22px}
+.guide ul{margin-top:10px;display:grid;gap:8px}
+.guide li{padding-left:16px;position:relative;color:var(--muted);font-size:16px}
+.guide li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.guide .rule{margin-top:22px;padding:14px 16px;background:var(--ground-2);border-radius:10px;font-size:15.5px;color:var(--ink)}
+/* demo complet pentru feedback: bara de anunț și ghidul întreg (active doar cu __EDUTALE_DEMO_COMPLET__) */
+.demo-bar{background:var(--ink);color:var(--ground);font-size:14px;line-height:1.45}
+.demo-bar[hidden]{display:none}
+.demo-bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:44px;padding:9px 0}
+.demo-bar b{font-weight:600;color:var(--butter)}
+.guide-full{max-width:72ch}
+.guide-full p{margin-top:10px;color:var(--muted)}
+.guide-full p b,.guide li b{color:var(--ink);font-weight:600}
+.guide-full .intro{max-width:60ch}
+.guide-full .evit{margin-top:12px;padding:12px 16px;background:var(--ground-2);border-radius:10px;font-size:15.5px;color:var(--ink)}
+.guide-full li > .evit{margin-top:0}
+.guide-full .evit p{margin-top:0;color:var(--muted)}
+.guide-full .sursa{margin-top:20px;font-size:13px;color:var(--muted)}
+.guide-full .rule{margin-top:16px}
+/* teoria: fereastra mică */
+.theory{width:min(560px,92vw);padding:0;border:0;background:var(--surface);color:var(--ink);border-radius:14px;box-shadow:0 40px 90px -40px rgba(29,25,34,.6)} /* taste-skill-ignore: dialog = overlay */
+.theory::backdrop{background:rgba(42,37,48,.72)}
 .theory-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 22px 0}
-.theory h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em;line-height:1.04;max-width:22ch}
+.theory h2{font-size:clamp(21px,2.6vw,28px);letter-spacing:-.03em;line-height:1.06;max-width:22ch}
 .theory h2:focus{outline:none}
 .theory-body{padding:12px 22px 28px;max-height:calc(88svh - 96px);overflow:auto}
 .theory-body:focus{outline:none}
-.theory p{font-size:17px;line-height:1.55;margin-top:12px;max-width:52ch}
+.theory p{font-size:16px;line-height:1.55;margin-top:12px;max-width:52ch}
 .theory .src{font-size:13px;color:var(--muted)}
 
 /* ---------- ecrane mici ---------- */
 @media (max-width:1100px){
-  .hero-grid,.how-grid,.show-grid,.proof-grid,.price-grid{grid-template-columns:1fr}
-  .hero-grid{gap:36px}
-  .cover{--ch:min(66svh,680px)}
-  .slip{justify-self:start}
-  .proof-grid{gap:44px}
-  .colophon{justify-self:start;margin-bottom:-40px}
-  .price-left figure img{max-width:220px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .pack{min-height:0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,220px);gap:16px;align-items:end;justify-content:start}
+  .pack-book{margin-left:0;width:100%}
+  .pack-guide{position:static;width:100%;align-self:start}
+  .pack-card{position:static;width:100%;max-width:190px;transform:rotate(1.6deg);grid-column:1/-1}
+  .theories,.method,.show-grid{grid-template-columns:1fr}
+  .chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kit{grid-template-columns:1fr}
+  .noface{grid-template-columns:1fr}
+  .reader{grid-template-columns:1fr}
 }
-@media (max-width:760px){
-  .menu{grid-template-columns:1fr;gap:0}
-  .col2 .grp{margin-top:34px}
+@media (max-width:900px){
+  .chip-art{width:60%}
+}
+@media (max-width:820px){
+  .prices{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:30px}
+  .bar-in{flex-wrap:wrap;padding:10px 0;gap:6px}
+  .nav{order:3;width:100%;margin-left:0;gap:2px 16px}
+  .btn-sm{margin-left:auto}
+  .motto{max-width:none}
   .opts{grid-template-columns:1fr}
   .opts.pair{grid-template-columns:1fr 1fr}
-  .reader{grid-template-columns:1fr}
   .acts{grid-template-columns:1fr}
-  .bar .links{gap:12px}
-  .bar .links a{font-size:16px}
-  .bar .mark,.bar .links a,.tab,.tbtn,.names .tlink{display:inline-flex;align-items:center;min-height:44px}
-  .bar .mark{align-items:center}
-  .tab{padding:4px 0 9px}
-  .names .tlink{display:inline-flex;justify-content:center}
-  .row{min-height:44px}
-  .opt{min-height:44px}
-  .cover-name .blank{height:44px}
-  .cover-name input{min-height:44px}
+}
+@media (max-width:760px){
+  .brand{min-height:44px}
+  .nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+  .tab{padding:6px 0 9px;min-height:44px;display:inline-flex;align-items:center}
+  .blank{height:44px}
+  .blank input{min-height:44px}
   .cta-blank{height:44px}
   .cta-blank input{height:44px}
   .cta-word{min-height:44px}
+  .clock li{grid-template-columns:64px 1fr;gap:12px}
+  .pick-line{min-height:0;margin-top:18px}
   .book-bar{padding:10px 16px}
   .book-body{padding:18px 16px;max-height:calc(92svh - 58px)}
   .pane-nav{flex-wrap:wrap}
-  .hero-grid{gap:24px}
-  .hero-copy .btn{margin-top:24px}
-  .cover{--ch:auto;height:auto;width:min(100%,288px);aspect-ratio:auto;padding:20px 18px 14px 30px}
-  .cover figure{flex:none}
-  .cover figure img{height:auto;aspect-ratio:1/1}
-  .slip{padding:24px 22px 40px}
-  .slip .total{margin-inline:-22px;padding-inline:22px}
+  .pack{grid-template-columns:1fr;gap:14px}
+  .pack-card{max-width:none;grid-column:auto}
+  .pack-guide{transform:none}
+  .pack-card{transform:none}
 }
+@media (max-width:620px){
+  /* sub 620px cele cinci legături nu mai încap pe un rând: rămân în footer */
+  .nav{display:none}
+  .bar-in{flex-wrap:nowrap;padding:8px 0}
+  .btn-sm{margin-left:auto}
+  /* numele teoriei și nota ei stau una sub alta, ca să nu se înghesuie */
+  .tlist button{grid-template-columns:1fr;gap:2px}
+  .tlist .tc{font-size:13.5px}
+  .chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .chip{border-radius:18px;padding:10px 6px;gap:6px;font-size:13.5px}
+  .chip-art{width:60%;border-radius:12px}
+}
+@media (prefers-reduced-motion:reduce){.chip{transition:none}}
+/* întoarcerea la început: apărut după primul ecran, lipit de marginea de jos */
+.to-top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:30;display:none;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:opacity .18s ease,transform .18s ease} /* taste-skill-ignore: buton flotant, fara umbra */
+.to-top svg{width:15px;height:15px}
+.to-top:hover{background:var(--ground-2)}
+.js .to-top{display:inline-flex;opacity:0;transform:translateY(10px);pointer-events:none}
+.js .to-top.on{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 </style>
 </head>
 <body>
 
-<!-- ============ HERO · COPERTA ============ -->
-<section class="hero" id="sus">
-  <div class="shell">
-    <nav class="bar" aria-label="Secțiunile paginii">
-      <a class="mark" href="#sus">EduTale</a>
-      <div class="links">
-        <a href="#cum">Cum funcționează</a>
-        <a href="#carte">Cartea</a>
-        <a href="#metoda">Metoda</a>
-        <a href="#preturi">Prețuri</a>
-      </div>
-    </nav>
+<div class="demo-bar" id="demoBar" hidden><div class="shell demo-bar-in"><b>Demo pentru feedback.</b><span>Toate cele 12 povești și cele 13 teme sunt deschise. Nu se trimit comenzi și nu se face nicio plată.</span></div></div>
+<a class="skip" href="#continut">Sari la conținut</a>
+<div class="bg" aria-hidden="true"></div>
+<svg class="bg-sym" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="sym" width="240" height="240" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 22l3.2 8.6L46 34l-8.8 3.4L34 46l-3.2-8.6L22 34l8.8-3.4z"/>
+        <path d="M150 40a13 13 0 1 0 8 22 16 16 0 0 1-8-22z"/>
+        <path d="M92 150c4 8 4 14 0 20-4-6-4-12 0-20zM86 168l-5 6M98 168l5 6"/>
+        <path d="M20 210l11-18 6 9 4-5 9 14z"/>
+        <path d="M150 196c4-5 8-5 12 0s8 5 12 0 8-5 12 0v8h-48z"/>
+        <path d="M196 96v26h-9v8h22v-8h-4V96zM199 96h12v10h-12z"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#sym)"/>
+</svg>
+<div class="bg-grain" aria-hidden="true"></div>
 
-    <div class="hero-grid">
-      <div class="cover rv" style="--i:0">
-        <h1 id="coverTitle">Povestea lui Matei</h1>
+<header class="bar">
+  <div class="shell bar-in">
+    <a class="brand" href="#sus" aria-label="EduTale, începutul paginii">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <path d="M5 3h12.5L23 8.5V25H5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+        <path d="M17.5 3v5.5H23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+        <path d="M9 13h7M9 17h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-word">EduTale</span>
+    </a>
+    <nav class="nav" aria-label="Secțiunile paginii">
+      <a href="#ce-primesti">Ce primești</a>
+      <a href="#pentru-ce">Pentru ce</a>
+      <a href="#teorii">Teorii</a>
+      <a href="#metoda">Metoda</a>
+      <a href="#preturi">Prețuri</a>
+    </nav>
+    <a class="btn btn-sm" href="#preturi">Comandă · 24,9 lei</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<main id="continut">
+<section class="hero" id="sus">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+<h1 class="motto rv" style="--i:0">Copiii învață din ce trăiesc.</h1>
+      <p class="lede rv" style="--i:1" id="heroLede">Cartea lui Matei, în 10 scene.</p>
+<p class="pitch rv" style="--i:2">Nu din ce li se spune. Un pachet de seară care ajunge pe hârtie: cartea
+      e eroul, pagina cu ce să spui și cardul cu cinci seri de bifat. Pentru copii de 2–8 ani.</p>
+      <a class="trust rv" style="--i:3" href="#teorii">Pe ce se bazează: 10 teorii, cu surse</a>
+      <div class="hero-act rv" style="--i:4">
+        <button class="btn btn-ink" type="button" data-open="flow">Începe povestea</button>
+        <a class="btn" href="#preturi">Comandă pachetul · 24,9 lei</a>
+        <span class="act-note">PDF-ul îl primești imediat, pe e-mail.</span>
+      </div>
+    </div>
+
+    <div class="pack rv" style="--i:2" role="group" aria-label="Ce conține pachetul: cartea, pagina părintelui, cardul">
+      <div class="pack-book">
+        <h2 id="coverTitle">Povestea lui Matei</h2>
         <p class="cover-name">
           <label for="nameCover">Numele pe copertă</label>
           <span class="blank"><input id="nameCover" type="text" value="Matei" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Numele copilului pe copertă"></span>
         </p>
+        <p class="name-hint">Scrie numele. Îl tipărim pe copertă.</p>
+        <div class="cover-pick" role="group" aria-label="Cine e eroul?">
+          <span class="cover-pick-label">Cine e eroul?</span>
+          <button type="button" class="hero-opt" data-hero="baiat" aria-pressed="true">Băiat</button>
+          <button type="button" class="hero-opt" data-hero="fata" aria-pressed="false">Fată</button>
+        </div>
+        <p class="tema-acum"><span class="tema-emblem" id="temaCoverEmblema" aria-hidden="true"></span><span>Tema: <b id="temaCoverNume">Micii Supereroi</b></span></p>
         <figure>
-          <img id="coverImg" src="assets/cover.jpg" width="706" height="706" alt="Coperta: un băiețel de 4 ani cu pelerină roșie de supererou, în camera lui cu postere.">
+          <img id="coverImg" src="assets/plates/periaj/mama-baiat/cover.jpg" width="706" height="706" alt="Coperta poveștii „Dinți curați, zâmbet mare!”.">
         </figure>
-        <p class="cover-meta">EduTale · 10 scene · ilustrații · ghidul părintelui</p>
       </div>
-
-      <div class="hero-copy">
-        <p class="lede rv" style="--i:1" id="heroLede">O carte în 10 scene, cu Matei eroul, plus ghidul părintelui: ce să spui și ce să faci.</p>
-        <button class="btn rv" style="--i:2" data-open="flow">Începe povestea</button>
-        <p class="fine rv" style="--i:3">Durează 3 minute. Poți citi povestea întreagă mai jos.</p>
+      <div class="pack-guide">
+        <div class="gk">Ghidul părintelui</div>
+        <div class="gt">Cinci seri, ce spui, ce faci</div>
+        <div class="gl"><i></i><i></i><i></i></div>
+      </div>
+      <div class="pack-card">
+        <div class="ck">Cardul de 5 seri</div>
+        <div class="cs"><b></b><b></b><b></b><b></b><b></b></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ CUM FUNCȚIONEAZĂ · BONUL ============ -->
-<section class="how" id="cum">
-  <div class="shell how-grid">
-    <div>
-      <h2 class="rv" style="--i:0">Trei alegeri, o seară</h2>
-      <p class="rv" style="--i:1">Alegi problema care vă dă de furcă, spui cine e copilul, alegi universul. Restul îl compunem noi: povestea și ghidul.</p>
+<!-- ================= CE PRIMEȘTI ================= -->
+<section class="band band-paper" id="ce-primesti">
+  <div class="shell">
+    <h2 class="rv" style="--i:0">Un pachet, trei obiecte, o seară</h2>
+    <p class="sub">Nu o aplicație, nu un cont, nu un abonament. Trei lucruri care ajung la tine și se folosesc la 21:35.</p>
+<div class="kit rv" style="--i:2">
+      <article>
+        <h3>Cartea</h3>
+        <p>10 scene ilustrate, cu numele copilului pe copertă și în poveste. Format A5, citită în cam 3 minute.</p>
+      </article>
+      <article>
+        <h3>Pagina părintelui</h3>
+        <p>O coală A4, tipărită față-verso: ce spui în cele trei minute, ce eviți, ce urmărești mâine.</p>
+        <a class="kit-link" href="assets/ghid-parinte-fragment.pdf" target="_blank" rel="noopener">Vezi prima pagină (PDF)</a>
+      </article>
+      <article>
+        <h3>Cardul de 5 seri</h3>
+        <p>Cinci căsuțe de bifat, lipite pe frigider. Le bifați împreună, seara de seară.</p>
+      </article>
     </div>
+    <p class="kit-note">Nu primești cont, abonament sau notificări.</p>
+  </div>
+</section>
 
-    <div class="slip rv" style="--i:2">
-      <h3>Rețeta de seară</h3>
-      <p class="slip-sub">EduTale · poveste personalizată</p>
-      <ul>
-        <li><span>Alegi problema care vă dă de furcă</span><span class="val">1 min</span></li>
-        <li><span>Spui numele și vârsta copilului</span><span class="val">30 sec</span></li>
-        <li><span>Alegi universul poveștii</span><span class="val">1 min</span></li>
-      </ul>
-      <p class="total"><span>Povestea + ghidul</span><span class="val">≈ 3 min</span></p>
+<!-- ================= PENTRU CE ================= -->
+<section class="band" id="pentru-ce">
+  <div class="shell">
+    <h2 class="rv" style="--i:0">Alege lupta</h2>
+    <p class="sub">Fiecare problemă are povestea ei, banda de vârstă și planul de cinci seri. Alege una ca să vezi ce primești.</p>
+<div class="chips rv" style="--i:2" id="problemChips" role="group" aria-label="Problema care vă dă de furcă">
+      <a class="chip t23" href="?problem=periaj" data-problem="periaj" data-band="2–3 ani" data-title="Dinți curați, zâmbet mare!">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path class="wh fl" d="M17 20c3-2 7-2 10 0 3-2 7-2 10 0 3 5 2 12 1 18-1 4-3 7-5 7-2 0-2-5-6-5s-4 5-6 5c-2 0-4-3-5-7-1-6-2-13 1-18z"/>
+          <path class="ac" d="M48 10l1.7 4.3L54 16l-4.3 1.7L48 22l-1.7-4.3L42 16l4.3-1.7z"/>
+          <path class="ln" d="M8 56l18-18M22 38l6 6"/>
+        </svg></span>
+        <span class="chip-label">Periajul</span>
+      </a>
+      <a class="chip t23" href="?problem=masa" data-problem="masa" data-band="2–3 ani" data-title="La masă, ca un mare bucătar!">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle class="wh fl" cx="32" cy="34" r="16"/>
+          <circle class="bu fl" cx="32" cy="34" r="7"/>
+          <path class="ln" d="M12 8v14M8 8v8M16 8v8M12 22v34M52 8c-4 4-4 14 0 18v30"/>
+        </svg></span>
+        <span class="chip-label">Masa</span>
+      </a>
+      <a class="chip t23" href="?problem=somn" data-problem="somn" data-band="2–3 ani" data-title="Noapte bună, pui de somnoros!">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path class="bu fl" d="M38 8a24 24 0 1 0 18 36A20 20 0 0 1 38 8z"/>
+          <path class="ac" d="M46 12l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+          <path class="ac" d="M54 32l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z"/>
+          <rect class="sk fl" x="8" y="44" width="22" height="10" rx="5"/>
+          <path class="ln" d="M8 54h48"/>
+        </svg></span>
+        <span class="chip-label">Culcarea</span>
+      </a>
+      <a class="chip t23" href="?problem=baie" data-problem="baie" data-band="2–3 ani" data-title="Clipa de stropi și bule!">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path class="sk fl" d="M6 34h52v8c0 6-4 10-10 10H16c-6 0-10-4-10-10z"/>
+          <path class="ln" d="M12 54v4M52 54v4M8 34V18c0-5 3-8 7-8h4"/>
+          <circle class="wh fl" cx="27" cy="18" r="5"/>
+          <circle class="wh fl" cx="38" cy="10" r="3"/>
+          <circle class="wh fl" cx="46" cy="21" r="4"/>
+          <circle class="wh fl" cx="23" cy="29" r="2.5"/>
+        </svg></span>
+        <span class="chip-label">Baia</span>
+      </a>
+      <a class="chip t35" href="?problem=jucarii" data-problem="jucarii" data-band="3–5 ani" data-title="Misiunea jucăriilor la culcare">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect class="bu fl" x="8" y="32" width="48" height="24" rx="5"/>
+          <path class="ln" d="M20 44h24"/>
+          <rect class="sk fl" x="14" y="18" width="14" height="14" rx="3"/>
+          <circle class="ac fl" cx="38" cy="22" r="7"/>
+          <rect class="sa fl" x="44" y="16" width="12" height="12" rx="3"/>
+        </svg></span>
+        <span class="chip-label">Ordinea</span>
+      </a>
+      <a class="chip t35" href="?problem=impartire" data-problem="impartire" data-band="3–5 ani" data-title="E rândul nostru!">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle class="sk fl" cx="15" cy="18" r="7"/>
+          <path class="ln" d="M4 46c0-9 4-15 11-15s11 6 11 15"/>
+          <circle class="sa fl" cx="49" cy="18" r="7"/>
+          <path class="ln" d="M38 46c0-9 4-15 11-15s11 6 11 15"/>
+          <path class="ac" d="M32 46c-7-6-10-9-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 4-3 7-10 13z"/>
+        </svg></span>
+        <span class="chip-label">Împărțirea</span>
+      </a>
+      <a class="chip t35" href="?problem=tranzitii" data-problem="tranzitii" data-band="3–5 ani" data-title="Cinci minute… și decolăm!">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path class="wh fl" d="M32 6c8 6 12 16 12 26l-5 6H25l-5-6c0-10 4-20 12-26z"/>
+          <circle class="sk fl" cx="32" cy="23" r="4"/>
+          <path class="ac fl" d="M25 38l-8 9 10 1zM39 38l8 9-10 1z"/>
+          <path class="ac" d="M28 48l4 10 4-10z"/>
+        </svg></span>
+        <span class="chip-label">Tranzițiile</span>
+      </a>
+      <a class="chip t35" href="?problem=gradinita" data-problem="gradinita" data-band="3–5 ani" data-title="Cu inima la grădiniță">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path class="bu fl" d="M10 54V26l22-15 22 15v28z"/>
+          <path class="ac fl" d="M27 42h10v12H27z"/>
+          <circle class="wh fl" cx="32" cy="29" r="4.5"/>
+          <path class="ln" d="M6 54h52M32 11V5l9 3-9 3"/>
+        </svg></span>
+        <span class="chip-label">Grădinița</span>
+      </a>
+      <a class="chip t58" href="?problem=teme" data-problem="teme" data-band="5–8 ani" data-title="Sala de antrenament a temelor">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path class="wh fl" d="M7 20c8-4 16-4 25 0v28c-9-4-17-4-25 0z"/>
+          <path class="wh fl" d="M57 20c-8-4-16-4-25 0v28c9-4 17-4 25 0z"/>
+          <path class="ln" d="M32 20v28M13 28c4-2 8-2 12-1M13 35c4-2 8-2 12-1"/>
+          <path class="ac fl" d="M42 40l11-11 5 5-11 11-6 1z"/>
+        </svg></span>
+        <span class="chip-label">Temele</span>
+      </a>
+      <a class="chip t58" href="?problem=ecran" data-problem="ecran" data-band="5–8 ani" data-title="Ecranul cu program">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect class="dk fl" x="13" y="7" width="38" height="50" rx="7"/>
+          <rect class="sk" x="18" y="14" width="28" height="32" rx="3"/>
+          <circle class="bu fl" cx="32" cy="27" r="7"/>
+          <path class="ln" d="M32 27v-4M32 27l3 2M29 50h6"/>
+        </svg></span>
+        <span class="chip-label">Ecranul</span>
+      </a>
+      <a class="chip t58" href="?problem=dimineata" data-problem="dimineata" data-band="5–8 ani" data-title="Start la ziua cea mare!">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path class="bu fl" d="M14 42a18 18 0 0 1 36 0z"/>
+          <path class="ln" d="M32 8v7M11 22l5 5M53 22l-5 5M6 42h52M16 52h32"/>
+        </svg></span>
+        <span class="chip-label">Dimineața</span>
+      </a>
+      <a class="chip t58" href="?problem=furia" data-problem="furia" data-band="5–8 ani" data-title="Vulcanul liniștit">
+        <span class="chip-art"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path class="dk fl" d="M6 56l15-28h22l15 28z"/>
+          <path class="ac" d="M26 24c3-6 9-6 12 0-2 4-4 6-6 6s-4-2-6-6z"/>
+          <path class="ac" d="M22 18c2-5 5-5 7 0M35 14c2-4 5-4 7 0M42 23c2-4 4-4 6 0"/>
+        </svg></span>
+        <span class="chip-label">Furia</span>
+      </a>
+    </div>
+    <p class="pick-line" id="pickLine" aria-live="polite">Alege o luptă și îți arăt povestea, vârsta și cât durează.</p>
+    <p class="honest">Problema apare la orice oră: la masa de dimineață, în fața oglinzii, la plecarea spre
+    grădiniță. Povestea se citește seara, fiindcă atunci sunt cele trei minute liniștite — nu fiindcă
+    doar atunci ar fi o problemă.</p>
+  </div>
+</section>
+
+<!-- ================= SEARA ================= -->
+<section class="band band-2" id="seara">
+  <div class="shell">
+    <h2 class="rv" style="--i:0">Trei minute, fără pregătire</h2>
+<ol class="clock rv" style="--i:2">
+      <li><span class="t">21:35</span><span class="d">Deschizi cartea. Nu trebuie să pregătești nimic înainte.</span></li>
+      <li><span class="t">21:38</span><span class="d">Citești cele 10 scene. Cam trei minute, cu voce tare.</span></li>
+      <li><span class="t">21:41</span><span class="d">O întrebare din pagina părintelui și o bifă pe card. Atât.</span></li>
+    </ol>
+    <p class="honest">Un obicei nu se formează în cinci seri. În studiul cel mai citat, automatismul vine
+    în mediană după 66 de zile. Cardul e începutul, nu dovada.</p>
+  </div>
+</section>
+
+<!-- ================= CARTEA, DESCHISĂ ================= -->
+<section class="band band-paper show" id="carte">
+  <div class="shell">
+    <h2 class="rv" style="--i:0">Zece scene, o misiune de seară</h2>
+    <div class="show-grid">
+      <figure class="frame rv" style="--i:0">
+        <img id="preview" src="assets/plates/periaj/mama-baiat/cover.jpg" width="706" height="706" alt="Ilustrația scenei selectate din poveste.">
+        <figcaption id="frameCap">Scena 1 · Super-Matei</figcaption>
+        <div class="prints">
+          <img src="assets/plates/periaj/mama-baiat/scena3.jpg" data-plate="3" width="706" height="706" alt="Ilustrația scenei 3.">
+          <img src="assets/plates/periaj/mama-baiat/scena5.jpg" data-plate="5" width="706" height="706" alt="Ilustrația scenei 5.">
+          <img src="assets/plates/periaj/mama-baiat/scena8.jpg" data-plate="8" width="706" height="706" alt="Ilustrația scenei 8.">
+        </div>
+      </figure>
+      <div>
+        <div class="tabs rv" style="--i:1" role="tablist" aria-label="Povestea sau ghidul">
+          <button class="tab" role="tab" id="tabStory" aria-selected="true" aria-controls="panelStory">Povestea</button>
+          <button class="tab" role="tab" id="tabGuide" aria-selected="false" aria-controls="panelGuide">Ghidul părintelui</button>
+        </div>
+        <div id="panelStory" role="tabpanel" aria-labelledby="tabStory">
+          <h2 class="rv" style="--i:2" id="storyTitle">Dinți curați, zâmbet mare!</h2>
+          <p class="desc rv" style="--i:3" id="storyDesc">„Povestea lui Matei”: un băiețel de 4 ani și o superputere secretă: un zâmbet strălucitor.</p>
+          <p class="tema-nota" id="temaNota"><span class="tema-emblem" id="temaNotaEmblema" aria-hidden="true"></span><span><b id="temaNotaNume">Micii Supereroi</b> · <span id="temaNotaMisiune">fiecare pas mic e o faptă de erou.</span></span></p>
+          <ul class="index rv" style="--i:4" id="index"></ul>
+        </div>
+        <div id="panelGuide" role="tabpanel" aria-labelledby="tabGuide" hidden>
+          <h2 class="rv" style="--i:2">Ce spune pagina părintelui</h2>
+          <p class="desc rv" style="--i:3">Patru mecanisme, pe limba părintelui. Fiecare are un loc anume în poveste.</p>
+          <ul class="index mech" id="guideMech">
+            <li><div class="row"><b>Modelare</b><span>Copilul copiază ce vede, nu ce aude. De aceea părintele se spală primul.</span></div></li>
+            <li><div class="row"><b>Laudă descriptivă</b><span>Lauda numește exact ce a făcut: „ai frecat dinții din față sus-jos”.</span></div></li>
+            <li><div class="row"><b>Co-reglare</b><span>Un copil calm învață. Prezența ta liniștită îi împrumută calmul.</span></div></li>
+            <li><div class="row"><b>Eșafodaj</b><span>Îl ajuți cât are nevoie, apoi te retragi, până se spală singur.</span></div></li>
+          </ul>
+        </div>
+        <div class="acts rv" style="--i:5">
+          <button class="cell solid" data-open="read">Citește povestea</button>
+          <button class="cell quiet" data-open="guide">Deschide ghidul</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ SHOWCASE · PAGINA DESCHISĂ ============ -->
-<section class="show" id="carte">
-  <div class="shell show-grid">
-    <figure class="frame rv" style="--i:0">
-      <img id="preview" src="assets/cover.jpg" width="706" height="706" alt="Ilustrația scenei selectate din poveste.">
-      <figcaption id="frameCap">Scena 1 · Super-Matei</figcaption>
-    </figure>
-
-    <div>
-      <div class="tabs rv" style="--i:1" role="tablist" aria-label="Povestea sau ghidul">
-        <button class="tab" role="tab" id="tabStory" aria-selected="true" aria-controls="panelStory">Povestea</button>
-        <button class="tab" role="tab" id="tabGuide" aria-selected="false" aria-controls="panelGuide">Ghidul părintelui</button>
+<!-- ================= TEORII ================= -->
+<section class="band" id="teorii">
+  <div class="shell">
+    <h2 class="rv" style="--i:0">Pe ce se bazează</h2>
+    <p class="sub">Zece teorii, fiecare cu sursa ei. Alege una: îți arăt ce spune, unde apare în carte și ce faci cu ea.</p>
+<div class="theories rv" style="--i:2">
+      <div class="tlist" id="theoryIndex" role="group" aria-label="Teoriile"></div>
+      <div class="tpanel" id="theoryPanel" aria-live="polite">
+        <h3 id="tPanelTitle">Modelare</h3>
+        <div class="src" id="tPanelSrc">Albert Bandura, 1977</div>
+        <p id="tPanelText">Copilul învață privind: imită ce vede la părinți și la personaje, fără să aibă nevoie de o recompensă directă.</p>
+        <div class="where" id="tPanelWhere"></div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div id="panelStory" role="tabpanel" aria-labelledby="tabStory">
-        <h2 class="rv" style="--i:2">Dinți curați, zâmbet mare!</h2>
-        <p class="desc rv" style="--i:3" id="storyDesc">„Povestea lui Matei”: un băiețel de 4 ani, o pelerină roșie și o periuță cu pelerină proprie. Periajul devine o misiune de seară.</p>
-        <ul class="index rv" style="--i:4" id="index"></ul>
+<!-- ================= METODA ================= -->
+<section class="band band-2" id="metoda">
+  <div class="shell">
+    <h2 class="rv" style="--i:0">Cum se ține o seară</h2>
+<div class="method rv" style="--i:2">
+      <div class="body">
+        <p>O seară reușită nu are nevoie de zece teorii. Are nevoie de cinci lucruri care se întâmplă în
+        același timp, în aceleași trei minute.</p>
+        <p><b>Un exemplu.</b> Copilul nu învață din ce i se spune, ci din ce vede la cineva care seamănă cu
+        el. De aceea eroul din carte face rutina în fața lui, iar pagina ta îți cere să o faci și tu, o dată,
+        în seara aceea.</p>
+        <p><b>Un cuvânt potrivit.</b> Lauda care numește exact ce a făcut copilul („ai frecat dinții din
+        față, sus-jos”) hrănește mai mult decât „bravo”. În carte, lauda apare în scenă, rostită de părinte,
+        ca să o auzi și să o refolosești.</p>
+        <p><b>Un calm împrumutat.</b> Un copil agitat nu poate învăța nimic. Un adult calm îi împrumută
+        reglarea până o are a lui. De aceea pagina începe cu ce faci dacă seara începe deja tensionată:
+        cobori tonul, nu vocea.</p>
+        <p><b>Un sprijin dozat.</b> Dai ajutorul cât are nevoie, apoi îl retragi. Mână pe mână în prima
+        seară, doar privire în a treia, singur în a cincea. Cardul are cinci căsuțe exact pentru asta.</p>
+        <p><b>Timp.</b> Un obicei nu se formează în trei zile. Cel mai citat studiu dă o mediană de 66 de
+        zile, cu o plajă între 18 și 254; o zi ratată nu resetează nimic.</p>
+        <p>Restul nu sunt pași, ci limite: limbaj concret, alegeri mici, fără rușine, ritm
+        potrivit copilului. Sunt reguli de scriere, nu slogane.</p>
+        <p><b>Ce rămâne după ce închizi cartea:</b> o seară în care ai știut ce să spui.</p>
       </div>
+      <div class="mecs">
+        <article>
+          <h4>Modelare</h4>
+          <div class="src">Bandura, 1977</div>
+          <button class="link" data-theory="bandura" aria-haspopup="dialog">Vezi teoria</button>
+        </article>
+        <article>
+          <h4>Laudă descriptivă</h4>
+          <div class="src">Skinner, 1938</div>
+          <button class="link" data-theory="skinner" aria-haspopup="dialog">Vezi teoria</button>
+        </article>
+        <article>
+          <h4>Co-reglare</h4>
+          <div class="src">Bowlby, 1969 · Ainsworth, 1978</div>
+          <button class="link" data-theory="bowlby" aria-haspopup="dialog">Vezi teoria</button>
+        </article>
+        <article>
+          <h4>Eșafodaj</h4>
+          <div class="src">Vygotsky, 1978</div>
+          <button class="link" data-theory="vygotsky" aria-haspopup="dialog">Vezi teoria</button>
+        </article>
+        <article>
+          <h4>Timpul</h4>
+          <div class="src">Lally et al., 2010</div>
+          <button class="link" data-theory="lally" aria-haspopup="dialog">Vezi teoria</button>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <div id="panelGuide" role="tabpanel" aria-labelledby="tabGuide" hidden>
-        <h2 class="rv" style="--i:2">Ce spune ghidul</h2>
-        <p class="desc rv" style="--i:3">Patru mecanisme, pe limba părintelui. Fiecare are un loc anume în poveste.</p>
-        <ul class="index mech">
-          <li><div class="row"><b>Modelare</b><span>Copilul copiază ce vede, nu ce aude. De aceea părintele se spală primul.</span></div></li>
-          <li><div class="row"><b>Laudă descriptivă</b><span>Lauda numește exact ce a făcut: „ai frecat dinții din față sus-jos”.</span></div></li>
-          <li><div class="row"><b>Co-reglare</b><span>Un copil calm învață. Prezența ta liniștită îi împrumută calmul.</span></div></li>
-          <li><div class="row"><b>Eșafodaj</b><span>Îl ajuți cât are nevoie, apoi te retragi, până se spală singur.</span></div></li>
+<!-- ================= CE NU FACE ================= -->
+<section class="band" id="limite">
+  <div class="shell">
+    <h2 class="rv" style="--i:0">Limitele, spuse dinainte</h2>
+<ul class="noface rv" style="--i:2">
+      <li><b>Nu promitem că seara se rezolvă din prima.</b> Un obicei cere săptămâni, nu seri.</li>
+      <li><b>Nu vindem terapie.</b> Ghidul însoțește povestea și nu ține locul unui consult.</li>
+      <li><b>Nu avem încă recenzii.</b> Le publicăm când vor fi reale, cu nume.</li>
+      <li><b>Numele copilului rămâne al tău.</b> Nu îl folosim în altă parte.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PREȚURI ================= -->
+<section class="band band-paper" id="preturi">
+  <div class="shell">
+    <h2 class="rv" style="--i:0">Ce cumperi, cât costă</h2>
+<div class="prices rv" style="--i:2">
+      <div class="price primary">
+<div class="amount">24,9 <small>lei</small></div>
+          <h3>Digital</h3>
+        <ul>
+          <li>Cartea, în 10 scene, PDF</li>
+          <li>Pagina părintelui, o coală A4 față-verso</li>
+          <li>Cardul de 5 seri, de printat</li>
+          <li>Imediat, pe e-mail</li>
         </ul>
+        <a class="btn" href="mailto:palkotiborg@gmail.com?subject=Comand%C4%83%20EduTale%2024%2C9%20lei">Comandă acum</a>
       </div>
-
-      <div class="acts rv" style="--i:5">
-        <button class="cell solid" data-open="read">Citește povestea</button>
-        <button class="cell quiet" data-open="guide">Deschide ghidul</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DOVADĂ · COLOFONUL ============ -->
-<section class="proof" id="metoda">
-  <div class="shell proof-grid">
-    <blockquote class="quote rv" style="--i:0">„Copilul copiază ce vede, nu ce aude”, spune Albert Bandura.</blockquote>
-
-    <div class="colophon rv" style="--i:2">
-      <h2>Metoda, pe scurt</h2>
-      <figure class="tipin">
-        <img src="assets/scena6.jpg" width="706" height="706" alt="Ilustrația scenei în care părintele și copilul fredonează împreună cântecelul periajului.">
-      </figure>
-      <div class="names">
-        <button type="button" class="tlink" data-theory="bandura" aria-haspopup="dialog"><span>Bandura</span><span class="dot">·</span>modelare</button>
-        <button type="button" class="tlink" data-theory="skinner" aria-haspopup="dialog"><span>Skinner</span><span class="dot">·</span>laudă descriptivă</button>
-        <button type="button" class="tlink" data-theory="vygotsky" aria-haspopup="dialog"><span>Vygotsky</span><span class="dot">·</span>eșafodaj</button>
-        <button type="button" class="tlink" data-theory="bowlby" aria-haspopup="dialog"><span>Bowlby</span><span class="dot">·</span><span>Ainsworth</span><span class="dot">·</span>co-reglare</button>
-        <button type="button" class="tlink" data-theory="erikson" aria-haspopup="dialog"><span>Erikson</span><span class="dot">·</span>autonomie</button>
-        <button type="button" class="tlink" data-theory="lally" aria-haspopup="dialog"><span>Lally</span><span class="dot">·</span>~66 de zile</button>
-      </div>
-      <p class="names-line">10 teorii · 10 tehnici · 12 probleme · 13 teme</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PREȚ · CUPRINSUL ============ -->
-<section class="prices" id="preturi">
-  <div class="shell price-grid">
-    <div class="price-left">
-      <h2 class="rv" style="--i:0">Prețuri</h2>
-      <p class="rv" style="--i:1">Un pachet e o carte completă. Abonamentul e pentru familiile care vor o poveste nouă în fiecare săptămână.</p>
-      <figure class="rv" style="--i:2">
-        <img src="assets/scena10.jpg" width="706" height="706" alt="Ilustrația scenei de dimineață, când copilul își amintește singur de periaj.">
-      </figure>
-      <p class="note rv" style="--i:3">Prețuri de test. Pragul final îl confirmăm la lansare: un pachet stă în intervalul 25–40 lei, abonamentul între 39 și 49 lei.</p>
-    </div>
-
-    <div>
-      <div class="menu">
-        <div class="col2">
-          <p class="grp">O singură dată</p>
-          <div class="item rv" style="--i:3">
-            <p class="line"><span>Pachetul de poveste</span><span class="price">35 lei</span></p>
-            <p class="note-sub">10 scene ilustrate, ghidul părintelui, plată unică.</p>
-          </div>
-          <div class="item rv" style="--i:4">
-            <p class="line"><span>Animație</span><span class="price">+20 lei</span></p>
-            <p class="note-sub">Aceeași poveste, animată, pentru pachetul tău.</p>
-          </div>
+      <figure class="price-context">
+        <div class="price-device">
+          <img src="assets/plates/periaj/mama-baiat/scena6.jpg" data-plate="6" width="706" height="706" alt="Ilustrația scenei 6 din poveste.">
         </div>
-        <div class="col2">
-          <p class="grp">În fiecare lună</p>
-          <div class="item rv" style="--i:5">
-            <p class="line"><span>Abonament lunar</span><span class="price">45 lei/lună</span></p>
-            <p class="note-sub">5 povești pe lună, orice temă din cele 13.</p>
-          </div>
-          <div class="item rv" style="--i:6">
-            <p class="line"><span>Cartea tipărită</span><span class="price">+45 lei</span></p>
-            <p class="note-sub">Varianta pe hârtie, cu numele copilului pe copertă.</p>
-          </div>
-        </div>
-      </div>
-
+        <figcaption><b>Cartea ta, în 10 scene</b>, pe telefon, tabletă sau printată acasă. PDF-ul ajunge
+        imediat pe e-mail.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ CTA · FRAZA CU GOL ============ -->
+<!-- ================= ÎNTREBĂRI ================= -->
+<section class="band" id="intrebari">
+  <div class="shell">
+    <h2 class="rv" style="--i:0">Ce ne întreabă părinții</h2>
+<div class="faq rv" style="--i:2">
+      <details>
+        <summary>E scrisă de om sau de AI?</summary>
+        <p>Textele sunt redactate cu ajutorul unor modele de limbaj și verificate de un psiholog clinician;
+        ilustrațiile sunt generate cu modele de imagine, personalizate pe personajele alese. Nimic nu se
+        publică fără o citire de om.</p>
+      </details>
+      <details>
+        <summary>Cât durează până o primesc?</summary>
+        <p>Ajunge pe e-mail imediat după confirmarea plății: un link de descărcare, nu un atașament greu.</p>
+      </details>
+      <details>
+        <summary>Pentru ce vârstă e?</summary>
+        <p>Pentru 2–8 ani, pe trei benzi: 2–3, 3–5 și 5–8. Fiecare poveste are banda ei dominantă;
+        numele și vârsta copilului intră în poveste.</p>
+      </details>
+      <details>
+        <summary>Ce fac dacă nu se potrivește problema?</summary>
+        <p>Alegi altă problemă din cele 12. Dacă niciuna nu seamănă cu ce trăiești, scrie-mi: îmi spune ce
+        lipsește din catalog.</p>
+      </details>
+      <details>
+        <summary>Trebuie să instalez ceva?</summary>
+        <p>Nu. Pachetul e un set de fișiere PDF pe care le printezi sau le citești pe telefon.</p>
+      </details>
+      <details>
+        <summary>Copilul nu vrea să citească. Merge?</summary>
+        <p>Da. Povestea se citește cu voce tare, în trei minute, iar pagina ta îți spune ce să spui după.
+        Nu are nevoie să citească singur.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
 <section class="cta">
   <div class="shell">
-    <h2 class="cta-line rv" style="--i:0">Scrie numele <span id="ctaPron">lui</span><br>
+    <h2 class="cta-line rv" style="--i:0">Scrie numele copilului tău<br>
       <span class="cta-blank"><input id="nameCta" type="text" value="Matei" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Numele copilului"></span>
       și <button class="cta-word" data-open="flow">începem</button>
     </h2>
-    <p class="fine rv" style="--i:1">Cartea ta: <b id="ctaTitle">Povestea lui Matei</b>. Durează 3 minute. Primești povestea în 10 scene și ghidul părintelui.</p>
+    <p class="fine rv" style="--i:1">Cartea ta: <b id="ctaTitle">Povestea lui Matei</b>. Zece scene, pagina
+    părintelui și cardul de cinci seri. 24,9 lei, PDF, imediat.</p>
   </div>
 </section>
 
+</main>
+
 <footer>
-  <div class="shell">
-    <p class="foot-mark rv" style="--i:0">EduTale</p>
-    <p class="foot-line rv" style="--i:1">Povești personalizate pentru copii de 2–8 ani.</p>
-    <p class="foot-small rv" style="--i:2">Prototip · ilustrații demonstrative · 2026</p>
+  <div class="shell foot-grid">
+    <div>
+      <p class="foot-mark">EduTale</p>
+      <div class="author">
+        <p class="who"><b>Tiberiu Palkó</b> · psiholog clinician și psihoterapeut
+        cognitiv-comportamental, practicant, în supervizare. Master în psihologia sănătății publice și
+        clinice, UBB Cluj.</p>
+        <a class="author-mail" href="mailto:palkotiborg@gmail.com">palkotiborg@gmail.com</a>
+      </div>
+    </div>
+    <div>
+      <nav class="foot-links" aria-label="Legături">
+        <a href="#teorii">Teorii</a>
+        <a href="#metoda">Metoda</a>
+        <a href="#preturi">Prețuri</a>
+        <a href="mailto:palkotiborg@gmail.com">Contact</a>
+      </nav>
+      <p class="foot-small">Povești personalizate pentru copii de 2–8 ani. Scris și ilustrat în România.
+      Ghidul nu ține locul unui consult psihologic.</p>
+    </div>
   </div>
 </footer>
 
@@ -481,6 +962,8 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
     <div class="pane" id="p1">
       <h3>Ce vrem să învățăm?</h3>
       <p class="intro">Alege situația care vă dă de furcă. Fiecare problemă are povestea ei.</p>
+      <p class="frag-note"><b>Demo.</b> Toate cele 12 povești se pot alege aici; cititorul arată primele
+      2 scene din 10, ca un fragment. Povestea întreagă și ghidul complet vin în pachet.</p>
       <div class="opts" id="problems" role="group" aria-label="Problema"></div>
       <div class="pane-nav">
         <span class="meta">12 probleme, pe trei benzi de vârstă</span>
@@ -490,7 +973,7 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
 
     <div class="pane" id="p2" hidden>
       <h3>Cine este eroul?</h3>
-      <p class="intro">Numele apare pe copertă și în toată povestea. Vârsta alege felul în care vorbește cartea.</p>
+      <p class="intro">Numele apare pe copertă și în toată povestea. Vârsta e a copilului și intră în poveste.</p>
       <div class="fields">
         <div class="field">
           <label for="nameFlow">Numele copilului</label>
@@ -516,8 +999,12 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
 
     <div class="pane" id="p3" hidden>
       <h3>Ce univers îi place?</h3>
-      <p class="intro">Tema schimbă decorul, culorile și misiunea; povestea rămâne aceeași.</p>
+      <p class="intro">Tema alege culorile, emblema decorului și misiunea; povestea rămâne aceeași.</p>
+      <p class="frag-note"><b>Demo.</b> Toate cele 13 teme se pot alege și schimbă paleta, emblema și
+      misiunea afișată. Ilustrațiile rămân cele ale temei „Micii Supereroi”, singura ilustrată în
+      lotul de producție; în pachetul comandat, tema schimbă și ilustrațiile.</p>
       <div class="opts" id="themes" role="group" aria-label="Tema"></div>
+      <p class="frag-note" id="temaDetaliu" aria-live="polite"></p>
       <div class="pane-nav">
         <button class="tbtn" id="back3">Înapoi</button>
         <button class="cell btn-next" id="next3" disabled>Deschide cartea</button>
@@ -527,12 +1014,14 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
     <div class="pane" id="p4" hidden>
       <div class="reader">
         <figure>
-          <img id="sceneImg" src="assets/cover.jpg" width="706" height="706" alt="Ilustrația scenei curente.">
+          <img id="sceneImg" src="assets/plates/periaj/mama-baiat/cover.jpg" width="706" height="706" alt="Ilustrația scenei curente.">
         </figure>
         <div>
           <h4 id="sceneTitle">Super-Matei</h4>
           <p class="meta" id="sceneMeta">Scena 1 din 10</p>
           <div class="story-text" id="sceneText"></div>
+          <p class="frag-note" id="fragNote" hidden><b>Fragment.</b> Aici se oprește povestea: 2 scene din
+          10. Restul vine în carte.</p>
           <div class="rd-nav">
             <button class="tbtn" id="prevScene">Înapoi</button>
             <button class="cell btn-next" id="nextScene">Următoarea</button>
@@ -542,34 +1031,7 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
     </div>
 
     <div class="pane guide" id="p5" hidden>
-      <h3>Ghidul părintelui</h3>
-      <p class="intro">Merge mână-n mână cu povestea. Citește-l o dată înainte de prima lectură.</p>
-
-      <h4>De ce funcționează</h4>
-      <p>Povestea face ce nu poate face un „spală-te pe dinți!” rostit de sus: îl lasă pe copil să învețe prin joc și prin exemplu. Patru lucruri se întâmplă simultan.</p>
-      <ul>
-        <li><b>Învață privind.</b> Copilul copiază ce vede, nu ce aude: părintele se spală primul, iar copilul privește și imită.</li>
-        <li><b>Este încurajat când reușește.</b> Lauda spune exact ce a făcut: „ai frecat dinții din față sus-jos!”.</li>
-        <li><b>Se simte în siguranță.</b> Un copil calm învață; prezența ta liniștită îi împrumută calmul.</li>
-        <li><b>Primește sprijin dozat.</b> „Mâna pe mână” la început, apoi tot mai puțin, până se spală singur.</li>
-      </ul>
-
-      <h4>Cum folosești povestea</h4>
-      <ul>
-        <li>Anunță din timp: „în câteva minute e misiunea de seară”.</li>
-        <li>Citește împreună, cu intonație, departe de momentul „trebuie”.</li>
-        <li>Pune întrebări deschise: „ce crezi că simte eroul?”</li>
-        <li>Leagă de realitate: „vrei periuța albastră sau pe cea roșie?”</li>
-        <li>Închide cald: „mâine seară repetăm misiunea!”</li>
-      </ul>
-
-      <h4>La ce să fii atent</h4>
-      <p>Nu forța, nu da mită, nu pedepsi, nu transforma în luptă de putere. Ajustează mediul, nu copilul: lumină mai slabă, pastă mai blândă, o periuță mai moale.</p>
-
-      <h4>Așteptări realiste</h4>
-      <p>Gândește în săptămâni, nu în zile. Un obicei se formează în medie în ~66 de zile, iar o zi ratată nu resetează progresul. Semnul real al reușitei: ziua în care copilul își amintește singur de rutină.</p>
-
-      <p class="rule">Dacă într-o seară totul devine tensiune, oprește-te. Relația valorează mai mult decât un periaj perfect. Mâine reluați, cu aceeași căldură.</p>
+      <div id="guideContent"></div>
 
       <div class="pane-nav">
         <button class="tbtn" id="backReader">Înapoi la poveste</button>
@@ -592,34 +1054,42 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
   </div>
 </dialog>
 
+<!-- Datele paginii: tema implicită (periajul) se încarcă o dată; celelalte povești și scenele 3–10 la nevoie. -->
+<script>window.__EDUTALE_DEMO_COMPLET__ = true;</script>
+<script src="assets/teme.js"></script>
+<script src="assets/povesti/periaj.js"></script>
 <script>
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
   document.addEventListener('error', function(){ document.documentElement.classList.remove('js'); }, true);
   var hoverOK = !!(window.matchMedia && window.matchMedia('(hover:hover)').matches);
+  var QA = !!window.__EDUTALE_QA__;
+  var COMPLET = !!window.__EDUTALE_DEMO_COMPLET__;
+  var POVESTI = window.__EDUTALE_POVESTI || {};
+  var TEME = window.__EDUTALE_TEME || [];
 
-  /* ---- contractul de personaj: formele vin din kb/persona/lexicon.json ---- */
-  var LEX = {
-    copil: {
-      baiat: {
-        neart:'băiețel', articol:'Un', pronume:'el', posesiv:'lui', clitic:'îl',
-        eroina:'eroul', erouIndef:'un erou', supererouIndef:'un supererou',
-        superlativ:'Super-{nume}', titlu:'lui {nume}',
-        adjectiv:{ obosit:'obosit', curajos:'curajos', fericit:'fericit', linistit:'liniștit', pregatit:'pregătit', mandru:'mândru', atent:'atent', curios:'curios', singur:'singur', sigur:'sigur', implicat:'implicat', adevarat:'adevărat' }
-      },
-      fata: {
-        neart:'fetiță', articol:'O', pronume:'ea', posesiv:'ei', clitic:'o',
-        eroina:'eroina', erouIndef:'o eroină', supererouIndef:'o supereroină',
-        superlativ:'Super-{nume}', titlu:'{nume_gen}',
-        adjectiv:{ obosit:'obosită', curajos:'curajoasă', fericit:'fericită', linistit:'liniștită', pregatit:'pregătită', mandru:'mândră', atent:'atentă', curios:'curioasă', singur:'singură', sigur:'sigură', implicat:'implicată', adevarat:'adevărată' }
-      }
-    },
-    insotitor: {
-      mama:{ substantiv:'Mama', definit:'mama', vocativ:'mami' },
-      tata:{ substantiv:'Tata', definit:'tata', vocativ:'tati' }
-    }
-  };
+  /* ---- problemele: chip-urile sunt legăturile ?problem=<id> ---- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#problemChips .chip'));
+  var PROBLEMS = chips.map(function(c){
+    return { id:c.dataset.problem, title:c.dataset.title, band:c.dataset.band,
+      label:(c.querySelector('.chip-label') || c).textContent.trim() };
+  });
+  function problemById(id){
+    for (var i = 0; i < PROBLEMS.length; i++) if (PROBLEMS[i].id === id) return PROBLEMS[i];
+    return null;
+  }
+  function temaBySlug(slug){
+    for (var i = 0; i < TEME.length; i++) if (TEME[i].slug === slug) return TEME[i];
+    return null;
+  }
+  function tema(){ return temaBySlug(state.tema) || TEME[0]; }
+
+  var state = { nume:'Matei', insotitor:'mama', personaj:'baiat', varsta:'4',
+    problema: PROBLEMS.length ? PROBLEMS[0].id : 'periaj', tema: TEME.length ? TEME[0].slug : '' };
+  var sel = { insotitor:null, personaj:null };
+
+  /* ---- numele copilului: genitivul românesc (aceleași reguli ca tools/persona.py) ---- */
   var MASCULINE_IN_A = { luca:1, mircea:1 }; /* nume în -a, dar masculine: „lui Luca” */
   function genitiv(nume){
     var n = String(nume || '').trim();
@@ -632,47 +1102,189 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
     if ('aeiouăâî'.indexOf(last) !== -1) return stem + 'i';            /* Andreea → Andreei */
     return stem + 'ei';                                                /* Ana → Anei, Ioana → Ioanei */
   }
-
-  var state = { nume:'Matei', insotitor:'mama', personaj:'baiat', varsta:'4' };
-  var sel = { insotitor:null, personaj:null };
-
-  function forms(){
-    var C = LEX.copil[state.personaj], I = LEX.insotitor[state.insotitor];
-    var nume = state.nume.trim();
-    var gen = state.personaj === 'fata' && nume ? genitiv(nume) : null;
-    var numeGen = state.personaj === 'baiat'
-      ? (nume ? 'lui ' + nume : 'lui …')
-      : (gen || (nume ? 'lui ' + nume : 'lui …'));
-    return {
-      nume: nume || '…',
-      numeGen: numeGen,
-      titlu: 'Povestea ' + numeGen,
-      parinte: I.substantiv,
-      parinteJos: I.definit,
-      vocativ: I.vocativ,
-      clitic: C.clitic,
-      super: C.superlativ.replace('{nume}', nume || '…'),
-      unCopil: C.articol + ' ' + C.neart,
-      unCopilJos: C.articol.toLowerCase() + ' ' + C.neart,
-      pronpos: C.posesiv,
-      pronume: C.pronume,
-      eroina: C.eroina,
-      erouIndef: C.erouIndef,
-      supererouIndef: C.supererouIndef,
-      grup: state.insotitor === 'mama' && state.personaj === 'fata' ? 'Ele' : 'Ei',
-      varsta: state.varsta,
-      adjectiv: C.adjectiv
-    };
+  function numeAfisat(){ return String(state.nume || '').trim() || '…'; }
+  function numeGenitiv(nume){
+    var n = String(nume == null ? state.nume : nume).trim();
+    if (!n) return 'lui …';
+    return genitiv(n) || ('lui ' + n);
   }
-  function tpl(str, F){
-    return String(str)
-      .replace(/\{adj:(\w+)\}/g, function(_, k){ return F.adjectiv[k] || k; })
-      .replace(/\{(\w+)\}/g, function(_, k){ return F[k] == null ? '{' + k + '}' : F[k]; });
+  function titluPoveste(){
+    var nume = numeAfisat();
+    if (state.personaj === 'baiat') return 'Povestea lui ' + nume;
+    return 'Povestea ' + (nume === '…' ? 'lui …' : numeGenitiv(nume));
   }
+
+  /* ---- textele vin din assets/povesti/<id>.js, rânduite cu persona.py ----
+     Acolo numele și vârsta sunt locuri (⟦NUME⟧, ⟦NUME_GEN⟧, ⟦VARSTA⟧); aici se completează. */
+  function textCu(s, pers){
+    var nume = String(pers.nume || '').trim() || '…';
+    var gen = numeGenitiv(nume);
+    return String(s)
+      .replace(/⟦NUME_GEN⟧/g, gen)
+      .replace(/⟦NUME⟧/g, nume)
+      .replace(/⟦VARSTA⟧/g, String(pers.varsta));
+  }
+  function renderText(s){ return textCu(s, state); }
+
+  var restIncarcat = {}, restPromisiuni = {}, ultimaOperatiune = Promise.resolve(), cerereCurenta = 0;
+  function story(){ return POVESTI[state.problema] || null; }
+  function incarcaScript(src){
+    var m = /\/povesti\/([a-z]+)(-rest)?\.js$/.exec(src);
+    if (m && (m[2] ? ((window.__POVESTE_REST || {})[m[1]]) : POVESTI[m[1]])) return Promise.resolve();
+    return new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = function(){ resolve(); };
+      s.onerror = function(){ reject(new Error('nu s-a încărcat ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function asiguraPoveste(id){
+    if (POVESTI[id]) return Promise.resolve(POVESTI[id]);
+    return incarcaScript('assets/povesti/' + id + '.js').then(function(){
+      if (!POVESTI[id]) throw new Error('poveste lipsă: ' + id);
+      return POVESTI[id];
+    });
+  }
+  function asiguraRest(id){
+    if (restIncarcat[id]) return Promise.resolve();
+    if (!restPromisiuni[id]) restPromisiuni[id] = incarcaScript('assets/povesti/' + id + '-rest.js').then(function(){
+      if (!(window.__POVESTE_REST || {})[id]) throw new Error('scenele 3–10 lipsesc: ' + id);
+      restIncarcat[id] = true;
+    });
+    return restPromisiuni[id];
+  }
+  // Textul scenelor 3–10 se cere doar la nevoie (testul automat sau un apel explicit).
+  window.__loadFullStory = function(){
+    var id = state.problema;
+    return asiguraPoveste(id).then(function(){ return asiguraRest(id); }).then(function(){ return true; });
+  };
+  if (QA) window.__fullStoryPromise = window.__loadFullStory();
+
+  /* ---- plăcile: assets/plates/<problemă>/<mama|tata>-<baiat|fata>/<scenă>.jpg ---- */
+  var scene = 0, previewScene = 1;
+  function plateKey(){ return state.insotitor + '-' + state.personaj; }
+  function plate(n){
+    var p = 'assets/plates/' + state.problema + '/' + plateKey() + '/' + (n === 1 ? 'cover' : 'scena' + n) + '.jpg';
+    var fisier = window.__EDUTALE_FISIER_DATE__;
+    return fisier && fisier[p] ? fisier[p] : p;
+  }
+  function scenes(){
+    var d = story(); if (!d) return [];
+    var cheie = plateKey();
+    var v = d.combo[cheie] || d.combo['mama-baiat'];
+    var rest = ((window.__POVESTE_REST || {})[state.problema] || {})[cheie] || {};
+    return v.titluri.map(function(t, i){
+      var n = i + 1;
+      return { t:t, x: i < 2 ? v.scene[i] : (rest[String(n)] || []) };
+    });
+  }
+
+  /* ---- tema: paleta pe :root, emblema, misiunea ---- */
+  function puneTemaInPagina(){
+    var t = tema(); if (!t) return;
+    document.documentElement.setAttribute('data-tema', t.slug);
+    Object.keys(t.tokens || {}).forEach(function(k){ document.documentElement.style.setProperty(k, t.tokens[k]); });
+    ['temaCoverEmblema', 'temaNotaEmblema'].forEach(function(id){ var el = $(id); if (el) el.innerHTML = t.emblema; });
+    if ($('temaCoverNume')) $('temaCoverNume').textContent = t.nume;
+    if ($('temaNotaNume')) $('temaNotaNume').textContent = t.nume;
+    if ($('temaNotaMisiune')) $('temaNotaMisiune').textContent = t.misiune;
+    if ($('temaDetaliu')) $('temaDetaliu').textContent = 'Decor: ' + t.decor + '. Misiunea temei: ' + t.misiune;
+  }
+  function syncThemes(){
+    var host = $('themes'); if (!host) return;
+    Array.prototype.forEach.call(host.children, function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.value === state.tema));
+    });
+  }
+  function syncProblems(){
+    chips.forEach(function(c){
+      if (c.dataset.problem === state.problema) c.setAttribute('aria-current', 'true');
+      else c.removeAttribute('aria-current');
+    });
+    var host = $('problems');
+    if (host) Array.prototype.forEach.call(host.children, function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.value === state.problema));
+    });
+  }
+  function updatePickLine(id){
+    var p = problemById(id || state.problema), line = $('pickLine');
+    if (!p || !line) return;
+    line.textContent = 'Pentru „' + p.label + '” (' + p.band + '): povestea „' + p.title +
+      '”, cinci seri, cam 3 minute pe seară.';
+  }
+  // URL-ul păstrează problema și tema: ?problem=<id>&tema=<slug> (tema implicită se omite).
+  function syncUrl(mode, problemId, temaSlug){
+    var p;
+    try { p = new URLSearchParams(location.search); } catch (e) { return; }
+    var pid = problemId || state.problema, ts = temaSlug || state.tema;
+    p.set('problem', pid);
+    if (ts && TEME[0] && ts !== TEME[0].slug) p.set('tema', ts); else p.delete('tema');
+    var url = '?' + p.toString() + (location.hash || '');
+    try {
+      if (mode === 'push') history.pushState({ problem:pid, tema:ts }, '', url);
+      else history.replaceState({ problem:pid, tema:ts }, '', url);
+    } catch (e) { /* fără history (ex. file vechi): pagina funcționează în continuare */ }
+  }
+  function applyTheme(slug, opts){
+    opts = opts || {};
+    var t = temaBySlug(slug) || TEME[0]; if (!t) return;
+    state.tema = t.slug;
+    puneTemaInPagina();
+    syncThemes();
+    if (opts.url) syncUrl(opts.url, state.problema, t.slug);
+    if (story()){ render(); renderGuide(); }
+  }
+  function chooseProblem(id, opts){
+    opts = opts || {};
+    var p = problemById(id);
+    if (!p){ id = PROBLEMS[0].id; p = PROBLEMS[0]; }
+    if (opts.url) syncUrl(opts.url, id, state.tema);
+    if (id === state.problema && story() && ((!QA && !COMPLET) || restIncarcat[id])){
+      updatePickLine(id); syncProblems();
+      return Promise.resolve();
+    }
+    // feedback imediat pe chip-uri și pe linia de alegere, până ajunge fișierul poveștii
+    chips.forEach(function(c){
+      if (c.dataset.problem === id) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+    });
+    var host = $('problems');
+    if (host) Array.prototype.forEach.call(host.children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.value === id)); });
+    updatePickLine(id);
+    var token = ++cerereCurenta;
+    var lucru = asiguraPoveste(id).then(function(){
+      return (QA || COMPLET) ? asiguraRest(id) : null;
+    }).then(function(){
+      if (token !== cerereCurenta) return;
+      state.problema = id;
+      syncProblems();
+      updatePickLine(id);
+      render();
+      renderGuide();
+    });
+    ultimaOperatiune = lucru.catch(function(err){ window.__edutaleEroare = String(err && err.message || err); return null; });
+    return ultimaOperatiune;
+  }
+
+  /* ---- chip-urile sunt legături reale: click stânga simplu comută fără reîncărcare,
+         Ctrl/Cmd/mijloc lasă browserul să deschidă ?problem=<id> într-un tab nou ---- */
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(e){
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      chooseProblem(chip.dataset.problem, { url:'push' });
+    });
+  });
+  window.addEventListener('popstate', function(){
+    var q = new URLSearchParams(location.search);
+    var t = temaBySlug(q.get('tema')) ? q.get('tema') : (TEME[0] ? TEME[0].slug : '');
+    applyTheme(t);
+    var pid = problemById(q.get('problem')) ? q.get('problem') : (PROBLEMS.length ? PROBLEMS[0].id : 'periaj');
+    chooseProblem(pid);
+  });
 
   /* ---- numele (lucrul viu, pe copertă și în frază) ---- */
   var nameInputs = [$('nameCover'), $('nameCta'), $('nameFlow')];
-
   function fitBlank(input){
     var span = input.closest('.blank, .cta-blank');
     if (!span) return;
@@ -705,7 +1317,7 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
       entries.forEach(function(en){
         if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    }, { rootMargin:'0px 0px -8% 0px', threshold:0.06 });
     reveals.forEach(function(el){ io.observe(el); });
   } else {
     reveals.forEach(function(el){ el.classList.add('in'); });
@@ -714,88 +1326,27 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
   /* ---- filele ---- */
   var tabStory = $('tabStory'), tabGuide = $('tabGuide');
   function pickTab(which){
-    var story = which === 'story';
-    tabStory.setAttribute('aria-selected', String(story));
-    tabGuide.setAttribute('aria-selected', String(!story));
-    $('panelStory').hidden = !story;
-    $('panelGuide').hidden = story;
+    var storyTab = which === 'story';
+    tabStory.setAttribute('aria-selected', String(storyTab));
+    tabGuide.setAttribute('aria-selected', String(!storyTab));
+    $('panelStory').hidden = !storyTab;
+    $('panelGuide').hidden = storyTab;
   }
   tabStory.addEventListener('click', function(){ pickTab('story'); });
   tabGuide.addEventListener('click', function(){ pickTab('guide'); });
-
-  /* ---- datele poveștii: un singur șablon cu tokenuri, nu patru copii ---- */
-  var SCENES = [
-    {t:'{super}', x:[
-      '{super} are {varsta} ani și o superputere secretă: un zâmbet strălucitor.',
-      'În camera {pronpos} sunt multe postere cu supereroi. Își pune pelerina roșie de „{super}”.',
-      'Acum este gata de misiune!'
-    ]},
-    {t:'Nu acum!', x:[
-      'Seara, după joacă, vine vremea spălatului pe dinți.',
-      '„Nu acum!”, spune {nume} și se ascunde după canapea. Vrea să se mai joace un pic.',
-      '{parinte} {clitic} caută cu blândețe. Nu se supără deloc.'
-    ]},
-    {t:'Misiunea secretă', x:[
-      '„Știi ce face fiecare supererou înainte de culcare?”, întreabă {parinte}.',
-      '„Are o misiune secretă: să-și apere dinții de gângăniile de zahăr!”',
-      'Atunci apare Periuța Zâmbet, cu pelerina ei mică roșie: „Salut, {super}! Am nevoie de tine!”'
-    ]},
-    {t:'Exact ca {parinteJos}', x:[
-      '{parinte} începe: se spală pe dinți, cu mișcări mici.',
-      '„Uite, {vocativ}, așa fac eu: pun pastă cât un bob de mazăre. Frec sus-jos, sus-jos…”',
-      '{nume} privește {adj:curios} și ascultă. Periuța Zâmbet dă din cap: „Exact așa!”'
-    ]},
-    {t:'Mână pe mână', x:[
-      '„Vrei periuța albastră sau cea roșie?”, întreabă {parinte}.',
-      '„Cea albastră!”, alege {nume} repede.',
-      'Împreună freacă dinții, mână pe mână.'
-    ]},
-    {t:'Cântecelul misiunii', x:[
-      '„Hai să cântăm cântecelul misiunii!”, propune Periuța Zâmbet.',
-      '„Sus-jos, stânga-dreapta, gângăniile fug din fața mea!”',
-      '{grup} freacă dinții în ritmul cântecului, iar Periuța dansează pe marginea chiuvetei.'
-    ]},
-    {t:'Victoria', x:[
-      'Gângăniile de zahăr fug speriate, cu piciorușe mici. Sunt comice și pufoase.',
-      'Dinții {numeGen} strălucesc ca perlele.',
-      '„Ai frecat dinții din față sus-jos, exact ca {supererouIndef}!”, spune {parinte}.',
-      '{nume} e {adj:mandru} de reușita {pronpos}.'
-    ]},
-    {t:'Sunt {super}!', x:[
-      '{nume} se uită în oglindă. Zâmbește larg: „Sunt {super}!”',
-      'Dinții {pronpos} scânteiază de curați.',
-      '{parinte} {clitic} îmbrățișează tare și cald. Periuța Zâmbet bate din palme.'
-    ]},
-    {t:'Mâine repetăm', x:[
-      '„Mâine seară repetăm misiunea!”, spune {parinte}.',
-      '„Da! Și aleg iar periuța albastră!”',
-      'Seara se încheie calm și dulce. {nume} știe exact ce urmează.'
-    ]},
-    {t:'Misiunea de dimineață', x:[
-      'A doua zi dimineață, {nume} se trezește {adj:fericit}.',
-      '„Misiunea de dimineață!”, își amintește {pronume}.',
-      'Aleargă la baie, ia periuța albastră și își freacă dinții ca {supererouIndef} {adj:adevarat}.'
-    ]}
-  ];
-  var PROBLEMS = [
-    ['Dinți curați, zâmbet mare!','2–3'],['La masă, ca un mare bucătar!','2–3'],
-    ['Noapte bună, pui de somnoros!','2–3'],['Clipa de stropi și bule!','2–3'],
-    ['Misiunea jucăriilor la culcare','3–5'],['E rândul nostru!','3–5'],
-    ['Cinci minute… și decolăm!','3–5'],['Cu inima la grădiniță','3–5'],
-    ['Sala de antrenament a temelor','5–8'],['Ecranul cu program','5–8'],
-    ['Start la ziua cea mare!','5–8'],['Vulcanul liniștit','5–8']
-  ];
-  var THEMES = ['Micii Supereroi','Lumea Dino','Mica Galaxie','Echipa Salvatorilor','Norul de Sus',
-    'Castelul Curcubeu','Căsuța Pufoasă','Țara de sub Valuri','Garajul Vesel','Lumea cu Sclipici',
-    'Atelierul Robo','Curtea Fermecată','Insula Comoara'];
+  document.querySelector('.tabs').addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    var next = tabStory.getAttribute('aria-selected') === 'true' ? tabGuide : tabStory;
+    next.focus();
+    next.click();
+  });
 
   /* ---- previzualizarea scenelor ---- */
   var frame = $('preview'), cap = $('frameCap'), indexHost = $('index');
-  var scene = 0, previewScene = 1;
-  function plate(n){ return n === 1 ? 'assets/cover.jpg' : 'assets/scena' + n + '.jpg'; }
   function preview(n){
     previewScene = n;
-    var title = tpl(SCENES[n - 1].t, forms());
+    var title = renderText(scenes()[n - 1].t);
     Array.prototype.forEach.call(indexHost.querySelectorAll('.row'), function(r){
       r.setAttribute('aria-current', +r.dataset.scene === n ? 'true' : 'false');
     });
@@ -807,10 +1358,10 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
       frame.classList.remove('swap');
     }, 90);
   }
-  function buildIndex(F){
+  function buildIndex(){
     indexHost.textContent = '';
-    SCENES.forEach(function(s, i){
-      var n = i + 1, title = tpl(s.t, F);
+    scenes().forEach(function(s, i){
+      var n = i + 1, title = renderText(s.t);
       var li = document.createElement('li');
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'row';
@@ -824,24 +1375,28 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
     });
   }
 
-  /* ---- opțiunile din carte ---- */
-  var chosenProblem = null, chosenTheme = null;
-  function buildOpts(host, items, withBand, onPick){
+  /* ---- opțiunile din carte: toate cele 12 probleme și toate cele 13 teme se pot alege ---- */
+  function buildOpts(host, items, withBand){
     items.forEach(function(it){
-      var label = withBand ? it[0] : it;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = '<span>' + label + '</span>' + (withBand ? '<span class="band">' + it[1] + '</span>' : '');
+      b.dataset.value = it.id || it.slug;
+      var lab = document.createElement('span');
+      lab.textContent = withBand ? (it.title || it.label) : it.nume;
+      b.appendChild(lab);
+      if (withBand && it.band){
+        var meta = document.createElement('span'); meta.className = 'ometa'; meta.textContent = it.band;
+        b.appendChild(meta);
+      }
       b.addEventListener('click', function(){
-        Array.prototype.forEach.call(host.children, function(c){ c.setAttribute('aria-pressed', 'false'); });
-        b.setAttribute('aria-pressed', 'true');
-        onPick(label);
+        if (it.id && problemById(it.id)) chooseProblem(it.id, { url:'push' });
+        else if (it.slug) applyTheme(it.slug, { url:'push' });
       });
       host.appendChild(b);
     });
   }
-  buildOpts($('problems'), PROBLEMS, true, function(label){ chosenProblem = label; $('next1').disabled = false; });
-  buildOpts($('themes'), THEMES, false, function(label){ chosenTheme = label; $('next3').disabled = false; });
+  buildOpts($('problems'), PROBLEMS, true);
+  buildOpts($('themes'), TEME, false);
 
   function buildPick(host, items, axis){
     items.forEach(function(it){
@@ -864,6 +1419,18 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
   buildPick($('insotitorOpts'), [{v:'mama', l:'Mama'}, {v:'tata', l:'Tata'}], 'insotitor');
   buildPick($('personajOpts'), [{v:'fata', l:'fată'}, {v:'baiat', l:'băiat'}], 'personaj');
 
+  /* ---- eroul din copertă: previzualizarea live a paginii (el/ea, genitivul) ---- */
+  var heroOpts = Array.prototype.slice.call(document.querySelectorAll('[data-hero]'));
+  function syncHeroPick(){
+    heroOpts.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.hero === state.personaj)); });
+  }
+  heroOpts.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.personaj = b.dataset.hero;
+      render();
+    });
+  });
+
   function updateNext2(){
     var n = $('nameFlow').value.trim();
     $('next2').disabled = !(sel.insotitor && sel.personaj && n.length >= 2 && n.length <= 14);
@@ -880,20 +1447,24 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
     book.querySelector('.book-body').scrollTop = 0;
   }
   function renderScene(){
-    var F = forms(), s = SCENES[scene], title = tpl(s.t, F);
-    $('sceneImg').src = scene === 0 ? 'assets/cover.jpg' : 'assets/scena' + (scene + 1) + '.jpg';
+    var S = scenes(), s = S[scene]; if (!s) return;
+    var title = renderText(s.t);
+    $('sceneImg').src = plate(scene + 1);
     $('sceneImg').alt = 'Ilustrația scenei „' + title + '”.';
     $('sceneTitle').textContent = title;
-    $('sceneMeta').textContent = 'Scena ' + (scene + 1) + ' din ' + SCENES.length;
+    $('sceneMeta').textContent = 'Scena ' + (scene + 1) + ' din ' + S.length + ' · Tema: ' + tema().nume;
     var host = $('sceneText');
     host.textContent = '';
-    s.x.forEach(function(p){
+    (s.x || []).forEach(function(p){
       var el = document.createElement('p');
-      el.textContent = tpl(p, F);
+      el.textContent = renderText(p);
       host.appendChild(el);
     });
     $('prevScene').disabled = scene === 0;
-    $('nextScene').textContent = scene === SCENES.length - 1 ? 'La ghid' : 'Următoarea';
+    var limita = (QA || COMPLET) ? S.length : 2;
+    var lastPreview = scene >= limita - 1;
+    $('nextScene').textContent = lastPreview ? 'La ghid' : 'Următoarea';
+    $('fragNote').hidden = QA || COMPLET || scene < 1;
   }
   function resetFlow(){
     sel.insotitor = null; sel.personaj = null;
@@ -903,6 +1474,10 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
     $('nameFlow').value = state.nume || 'Matei';
     fitBlank($('nameFlow'));
     updateNext2();
+    syncProblems();
+    syncThemes();
+    $('next1').disabled = false;
+    $('next3').disabled = false;
   }
   function openBook(at){
     if (typeof book.showModal === 'function'){ if (!book.open) book.showModal(); }
@@ -921,33 +1496,169 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
   });
   $('closeBook').addEventListener('click', function(){ book.close ? book.close() : book.removeAttribute('open'); });
 
-  $('next1').addEventListener('click', function(){ show('p2'); updateNext2(); });
+  $('next1').addEventListener('click', function(){ if (!$('next1').disabled){ show('p2'); updateNext2(); } });
   $('back2').addEventListener('click', function(){ show('p1'); });
   $('ageFlow').addEventListener('change', function(){ state.varsta = $('ageFlow').value; render(); });
   $('next2').addEventListener('click', function(){ if (!$('next2').disabled) show('p3'); });
   $('back3').addEventListener('click', function(){ show('p2'); });
-  $('next3').addEventListener('click', function(){ scene = 0; renderScene(); show('p4'); });
+  $('next3').addEventListener('click', function(){ if (!$('next3').disabled){ scene = 0; renderScene(); show('p4'); } });
   $('prevScene').addEventListener('click', function(){ if (scene > 0){ scene--; renderScene(); } });
   $('nextScene').addEventListener('click', function(){
-    if (scene < SCENES.length - 1){ scene++; renderScene(); } else show('p5');
+    var limita = (QA || COMPLET) ? scenes().length : 2;
+    if (scene < limita - 1){ scene++; renderScene(); } else show('p5');
   });
-  $('backReader').addEventListener('click', function(){ show('p4'); });
+  $('backReader').addEventListener('click', function(){ renderScene(); show('p4'); });
   $('restart').addEventListener('click', function(){ show('p1'); });
 
+  /* ---- ghidul părintelui: fragmentul din ghid.json al poveștii curente ---- */
+  function richText(el, text){
+    String(text == null ? '' : text).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).forEach(function(part){
+      if (!part) return;
+      if (part.length > 4 && part.slice(0, 2) === '**' && part.slice(-2) === '**'){
+        var b = document.createElement('b'); b.textContent = part.slice(2, -2); el.appendChild(b);
+      } else if (part.length > 2 && part.charAt(0) === '*' && part.charAt(part.length - 1) === '*') {
+        var em = document.createElement('i'); em.textContent = part.slice(1, -1); el.appendChild(em);
+      } else el.appendChild(document.createTextNode(part));
+    });
+    return el;
+  }
+  function makeEl(tag, cls, text){
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function buildGuideTab(){
+    var d = story(), host = $('guideMech'); if (!d || !host) return;
+    host.textContent = '';
+    ((d.ghid && d.ghid.mecanisme) || []).forEach(function(m){
+      var li = document.createElement('li'), row = document.createElement('div'); row.className = 'row';
+      row.appendChild(makeEl('b', null, m.nume));
+      row.appendChild(makeEl('span', null, m.text));
+      li.appendChild(row); host.appendChild(li);
+    });
+  }
+  function renderGuide(){
+    var d = story(); if (!d) return;
+    buildGuideTab();
+    var host = $('guideContent'); if (!host) return;
+    var g = d.ghid || {};
+    host.textContent = '';
+    if (COMPLET){ renderGuideComplet(host, d, g); return; }
+    host.appendChild(makeEl('h3', null, 'Ghidul părintelui'));
+    host.appendChild(makeEl('p', 'intro', 'Merge mână-n mână cu povestea „' + d.titlu + '”. Citește-l o dată înainte de prima lectură.'));
+    host.appendChild(makeEl('h4', null, 'De ce funcționează'));
+    if (g.scop) host.appendChild(makeEl('p', null, g.scop));
+    var ul = document.createElement('ul');
+    (g.de_ce || []).forEach(function(t){ ul.appendChild(richText(document.createElement('li'), t)); });
+    host.appendChild(ul);
+    host.appendChild(makeEl('h4', null, 'Cum folosești povestea'));
+    var ul2 = document.createElement('ul');
+    (g.pasi || []).slice(0, 2).forEach(function(t){ ul2.appendChild(richText(document.createElement('li'), t)); });
+    host.appendChild(ul2);
+    var note = makeEl('p', 'frag-note');
+    note.appendChild(makeEl('b', null, 'Fragment.'));
+    note.appendChild(document.createTextNode(' Aici se oprește pagina. Restul, adică scriptul celor cinci seri, ce eviți și ce urmărești mâine, vine pe coala A4 din pachet.'));
+    host.appendChild(note);
+    if (g.regula) host.appendChild(richText(makeEl('p', 'rule'), g.regula));
+  }
+  // Ghidul întreg, numai pentru versiunea de feedback: toate câmpurile din ghid.json-ul poveștii.
+  function renderGuideComplet(host, d, g){
+    host.appendChild(makeEl('h3', null, 'Ghidul părintelui'));
+    host.appendChild(makeEl('p', 'intro', g.intro_a4 || ('Ghidul complet al poveștii „' + d.titlu + '”.')));
+    var wrap = makeEl('div', 'guide-full'); host.appendChild(wrap);
+    function section(title){ wrap.appendChild(makeEl('h4', null, title)); }
+    function para(text, rich){
+      var p = makeEl('p'); wrap.appendChild(rich ? richText(p, text) : (p.textContent = text, p));
+    }
+    function list(items, render){
+      if (!items || !items.length) return;
+      var ul = makeEl('ul');
+      items.forEach(function(it){
+        var li = makeEl('li'); render(li, it); ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+    }
+    if (g.cadru) para('Cadrul: ' + g.cadru + '.');
+    if (g.scop){ section('Obiectivul'); para(g.scop, true); }
+    if (g.de_ce && g.de_ce.length){ section('De ce funcționează'); list(g.de_ce, function(li, t){ richText(li, t); }); }
+    if (g.eviti && g.eviti.length){
+      section('Ce eviți');
+      list(g.eviti, function(li, it){
+        var box = makeEl('div', 'evit'); box.appendChild(richText(makeEl('p'), '**' + it.b + '** ' + it.text)); li.appendChild(box);
+      });
+    }
+    if (g.seri && g.seri.length){
+      section('Cele cinci seri: ce spui și ce faci');
+      list(g.seri, function(li, it){
+        li.appendChild(makeEl('b', null, 'Spui: ')); li.appendChild(document.createTextNode('„' + it.spui + '” '));
+        li.appendChild(makeEl('b', null, 'Faci: ')); li.appendChild(document.createTextNode(it.faci));
+      });
+    }
+    if (g.urmaresti && g.urmaresti.length){
+      section('Ce urmărești');
+      list(g.urmaresti, function(li, it){ li.appendChild(makeEl('b', null, it.b)); li.appendChild(document.createTextNode(' ' + it.text)); });
+      if (g.urmaresti_nota) para(g.urmaresti_nota, true);
+    }
+    if (g.mecanisme && g.mecanisme.length){
+      section('Mecanismele din spate');
+      list(g.mecanisme, function(li, m){
+        li.appendChild(makeEl('b', null, m.nume));
+        li.appendChild(document.createTextNode(' (' + (m.sursa || '') + (m.scena ? '; ' + m.scena : '') + '): ' + m.text));
+      });
+    }
+    if (g.nu_merge && g.nu_merge.length){
+      section('Când nu merge');
+      list(g.nu_merge, function(li, it){ li.appendChild(makeEl('b', null, it.q + '.')); li.appendChild(document.createTextNode(' ' + it.a)); });
+    }
+    if (g.dupa_cinci && g.dupa_cinci.length){
+      section('După cele cinci seri');
+      list(g.dupa_cinci, function(li, it){ li.appendChild(makeEl('b', null, it.b)); li.appendChild(document.createTextNode(' ' + it.text)); });
+    }
+    if (g.tehnici && g.tehnici.length){
+      section('Tehnicile poveștii');
+      list(g.tehnici, function(li, t){ li.appendChild(makeEl('b', null, t.nume)); li.appendChild(document.createTextNode(' (' + t.unde + '): ' + t.ce)); });
+    }
+    if (g.pasi && g.pasi.length){ section('Cum folosești povestea'); list(g.pasi, function(li, t){ richText(li, t); }); }
+    if (g.atentie && g.atentie.length){ section('La ce să fii atent'); list(g.atentie, function(li, t){ richText(li, t); }); }
+    if (g.asteptari && g.asteptari.length){ section('Ce să aștepți'); list(g.asteptari, function(li, t){ richText(li, t); }); }
+    if (g.ce_nu_primesti){ section('Ce nu primești'); para(g.ce_nu_primesti, true); }
+    if (g.regula){ section('Regula'); wrap.appendChild(richText(makeEl('p', 'rule'), g.regula)); }
+    if (g.sursa) wrap.appendChild(makeEl('p', 'sursa', g.sursa));
+  }
+
   /* ---- teoriile: fereastra mică din colofon ---- */
-  var THEORIES = {
-    bandura:{ nume:'Modelare (învățare socială)', sursa:'Albert Bandura, 1977',
-      text:'Copilul învață privind: imită ce vede la părinți și la personaje, fără să aibă nevoie de o recompensă directă. De aceea părintele face rutina primul, iar copilul îl vede reușind și capătă încredere că poate și el.' },
-    skinner:{ nume:'Condiționare operantă (întărire pozitivă)', sursa:'B. F. Skinner, 1938',
-      text:'Un comportament se repetă când e urmat imediat de o consecință plăcută. Lauda spune exact ce a făcut copilul și vine imediat după faptă, iar pașii mici se sărbătoresc pe rând. Pedeapsa nu face parte din rețetă.' },
-    bowlby:{ nume:'Atașament și co-reglare', sursa:'John Bowlby, 1969 · Mary Ainsworth, 1978',
-      text:'Un copil explorează lumea în siguranță când are o bază sigură: un adult calm, prezent și predictibil. Până învață să se liniștească singur, adultul îi împrumută calmul, iar rutina devine un loc sigur.' },
-    vygotsky:{ nume:'Zona proximei dezvoltări (eșafodaj)', sursa:'Lev Vygotsky, 1978',
-      text:'Copilul reușește cu puțin ajutor ce încă nu poate singur. Ajutorul se dă dozat, apoi se retrage treptat, până când copilul face singur pasul. Așa învață încrederea în propria reușită.' },
-    erikson:{ nume:'Autonomie și inițiativă', sursa:'Erik Erikson, 1950',
-      text:'Între 2 și 6 ani copilul vrea să aleagă singur și să înceapă lucruri. Alegerile mici și încurajarea efortului îi hrănesc încrederea, în timp ce critica și rușinea o subminează.' },
-    lally:{ nume:'Formarea obiceiului', sursa:'Phillippa Lally et al., 2010',
-      text:'Obiceiul nu se formează în 21 de zile: în studiu, automatismul a venit în mediană după circa 66 de zile, cu o plajă între 18 și 254. Contează consecvența și un declanșator stabil, iar o zi ratată nu resetează progresul.' }
+  var THEORIES = window.THEORIES = {
+    bandura:{ nume:'Modelare (învățare socială)', scurt:'copilul copiază ce vede', sursa:'Albert Bandura, 1977',
+      text:'Copilul învață privind: imită ce vede la părinți și la personaje, fără să aibă nevoie de o recompensă directă. De aceea părintele face rutina primul, iar copilul îl vede reușind și capătă încredere că poate și el.',
+      unde:'scena 4, când părintele se spală primul', pagina:'faci tu rutina, o dată, în fața lui' },
+    skinner:{ nume:'Condiționare operantă (întărire pozitivă)', scurt:'lauda care numește faptul', sursa:'B. F. Skinner, 1938',
+      text:'Un comportament se repetă când e urmat imediat de o consecință plăcută. Lauda spune exact ce a făcut copilul și vine imediat după faptă, iar pașii mici se sărbătoresc pe rând. Pedeapsa nu face parte din rețetă.',
+      unde:'scena 7, lauda exactă a părintelui', pagina:'spui ce ai văzut, nu „bravo”' },
+    bowlby:{ nume:'Atașament și co-reglare', scurt:'calmul se împrumută', sursa:'John Bowlby, 1969 · Mary Ainsworth, 1978',
+      text:'Un copil explorează lumea în siguranță când are o bază sigură: un adult calm, prezent și predictibil. Până învață să se liniștească singur, adultul îi împrumută calmul, iar rutina devine un loc sigur.',
+      unde:'scena 2, când părintele caută cu blândețe', pagina:'cobori tonul, nu vocea' },
+    vygotsky:{ nume:'Zona proximei dezvoltări (eșafodaj)', scurt:'sprijin dozat, retras', sursa:'Lev Vygotsky, 1978',
+      text:'Copilul reușește cu puțin ajutor ce încă nu poate singur. Ajutorul se dă dozat, apoi se retrage treptat, până când copilul face singur pasul. Așa învață încrederea în propria reușită.',
+      unde:'scenele 5–8, de la mână pe mână la singur', pagina:'ajuți, apoi doar privești' },
+    erikson:{ nume:'Autonomie și inițiativă', scurt:'alegeri mici, fără rușine', sursa:'Erik Erikson, 1950',
+      text:'Între 2 și 6 ani copilul vrea să aleagă singur și să înceapă lucruri. Alegerile mici și încurajarea efortului îi hrănesc încrederea, în timp ce critica și rușinea o subminează.',
+      unde:'scena 5, copilul alege periuța', pagina:'două variante, niciodată „da sau nu”' },
+    piaget:{ nume:'Gândirea concretă (stadiul preoperator)', scurt:'limbaj concret, o cauză', sursa:'Jean Piaget',
+      text:'Între 2 și 7 ani copilul gândește în imagini și în lucruri concrete, nu în abstracții. De aceea fiecare scenă are o singură relație cauză-efect, iar rutina se explică prin obiecte pe care le vede.',
+      unde:'o singură relație cauză-efect pe fiecare scenă', pagina:'o instrucțiune pe rând, în termeni concreți' },
+    lally:{ nume:'Formarea obiceiului', scurt:'66 de zile, nu 21', sursa:'Phillippa Lally et al., 2010',
+      text:'Obiceiul nu se formează în 21 de zile: în studiu, automatismul a venit în mediană după circa 66 de zile, cu o plajă între 18 și 254. Contează consecvența și un declanșator stabil, iar o zi ratată nu resetează progresul.',
+      unde:'zece seri cu același declanșator', pagina:'aceeași oră, același loc' },
+    deci:{ nume:'Teoria autodeterminării', scurt:'autonomie, competență, relație', sursa:'Edward Deci și Richard Ryan',
+      text:'Motivația de durată are nevoie de trei lucruri: să simți că alegi, să te simți capabil și să te simți legat de cineva. Rutina ține când copilul are o alegere, o reușită mică și un adult aproape.',
+      unde:'eroul alege, reușește și e îmbrățișat', pagina:'alegeri în limite clare, laudă pe efort' },
+    thomas:{ nume:'Temperament și potrivire', scurt:'ritmul copilului, nu standardul', sursa:'Stella Chess și Alexander Thomas',
+      text:'Copiii se nasc cu ritmuri diferite. Problema nu e temperamentul, ci potrivirea dintre el și cerințele din jur. Un copil lent la încălzire are nevoie de tranziții mai blânde, nu de mai multă presiune.',
+      unde:'tranzițiile blânde din scenele 2–3', pagina:'anunți din timp și lași timp de trecere' },
+    biblioterapie:{ nume:'Povestea ca terapie (biblioterapie)', scurt:'identificare, apoi soluție', sursa:'Biblioterapie (literatură de specialitate)',
+      text:'O poveste aleasă bine îl ajută pe copil să se identifice cu personajul, să-și numească emoțiile și să găsească o soluție la distanță sigură. Mecanismele sunt identificarea, eliberarea și înțelegerea.',
+      unde:'tot arcul poveștii, de la „nu acum” la „sunt Super-Matei”', pagina:'citești împreună și întrebi ce simte eroul' }
   };
   var theoryDlg = $('theory'), theoryReturn = null;
   function closeTheory(){
@@ -970,24 +1681,129 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(48px,7vw,92px) 0 c
   $('closeTheory').addEventListener('click', closeTheory);
   theoryDlg.addEventListener('close', function(){ if (theoryReturn) theoryReturn.focus(); });
 
-  /* ---- randarea paginii din starea de personaj ---- */
+  /* ---- randarea paginii din starea curentă (poveste + combinație + nume + vârstă) ---- */
   function render(){
-    var F = forms();
-    $('coverTitle').textContent = F.titlu;
-    $('heroLede').textContent = tpl('O carte în 10 scene, cu {nume} {eroina}, plus ghidul părintelui: ce să spui și ce să faci.', F);
-    $('coverImg').alt = tpl('Coperta: {unCopilJos} de {varsta} ani cu pelerină roșie de supererou, în camera {pronpos} cu postere.', F);
-    $('storyDesc').textContent = tpl('„{titlu}”: {unCopilJos} de {varsta} ani, o pelerină roșie și o periuță cu pelerină proprie. Periajul devine o misiune de seară.', F);
-    $('ctaPron').textContent = F.pronpos;
-    $('ctaTitle').textContent = F.titlu;
-    buildIndex(F);
-    var previewTitle = tpl(SCENES[previewScene - 1].t, F);
+    var d = story(); if (!d) return;
+    var titlu = titluPoveste();
+    var S = scenes();
+    syncHeroPick();
+    $('coverTitle').textContent = titlu;
+    $('heroLede').textContent = titlu + ', în 10 scene, plus pagina părintelui și cardul de cinci seri.';
+    $('coverImg').src = plate(1);
+    $('coverImg').alt = 'Coperta poveștii „' + d.titlu + '”: ' + renderText(S[0].t) + '.';
+    Array.prototype.forEach.call(document.querySelectorAll('img[data-plate]'), function(img){
+      var n = +img.dataset.plate;
+      img.src = plate(n);
+      img.alt = 'Ilustrația scenei „' + renderText(S[n - 1].t) + '”.';
+    });
+    frame.src = plate(previewScene);
+    $('storyTitle').textContent = d.titlu;
+    var v = d.combo[plateKey()] || d.combo['mama-baiat'];
+    $('storyDesc').textContent = renderText(v.descriere);
+    $('ctaTitle').textContent = titlu;
+    buildIndex();
+    var previewTitle = renderText(S[previewScene - 1].t);
     cap.textContent = 'Scena ' + previewScene + ' · ' + previewTitle;
     frame.alt = 'Ilustrația scenei „' + previewTitle + '”.';
     if (!$('p4').hidden) renderScene();
   }
 
+  /* ---- pornirea: tema și problema din URL (?problem=<id>&tema=<slug>) ---- */
+  var params = new URLSearchParams(location.search);
+  var temaInit = temaBySlug(params.get('tema')) ? params.get('tema') : (TEME[0] ? TEME[0].slug : '');
+  applyTheme(temaInit);
+  var probInit = params.get('problem');
+  if (!problemById(probInit)) probInit = PROBLEMS.length ? PROBLEMS[0].id : 'periaj';
+  chooseProblem(probInit);
   updateNext2();
-  render();
+  if (COMPLET){ var demoBar = $('demoBar'); if (demoBar) demoBar.hidden = false; }
+
+  // API mic pentru testele automate (nu schimbă starea paginii).
+  window.__edutale = {
+    gata: function(){ return ultimaOperatiune.then(function(){ return true; }); },
+    problema: function(){ return state.problema; },
+    tema: function(){ return state.tema; },
+    previzualizare: function(cerere){
+      var id = cerere.problema, ins = cerere.insotitor || 'mama', per = cerere.personaj || 'baiat';
+      if (!problemById(id)) return Promise.reject(new Error('problemă necunoscută: ' + id));
+      var pers = { nume: cerere.nume == null ? (per === 'baiat' ? 'Matei' : 'Maria') : cerere.nume,
+        varsta: cerere.varsta == null ? '4' : String(cerere.varsta), insotitor:ins, personaj:per };
+      return asiguraPoveste(id).then(function(d){ return asiguraRest(id).then(function(){ return d; }); }).then(function(d){
+        var cheie = ins + '-' + per;
+        var v = d.combo[cheie] || d.combo['mama-baiat'];
+        var rest = ((window.__POVESTE_REST || {})[id] || {})[cheie] || {};
+        return { titlu:d.titlu, descriere:textCu(v.descriere, pers),
+          scene:v.titluri.map(function(t, i){
+            var arr = i < 2 ? v.scene[i] : (rest[String(i + 1)] || []);
+            return { t:textCu(t, pers), x:arr.map(function(l){ return textCu(l, pers); }) };
+          }) };
+      });
+    }
+  };
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---- teorii: index + panou ---- */
+  var T = window.THEORIES;
+  var idx = document.getElementById('theoryIndex');
+  if (!T || !idx) return;
+  var keys = Object.keys(T);
+  var elT = document.getElementById('tPanelTitle');
+  var elS = document.getElementById('tPanelSrc');
+  var elX = document.getElementById('tPanelText');
+  var elW = document.getElementById('tPanelWhere');
+  var buttons = {};
+
+  function pick(k, focus){
+    if (!T[k]) return;
+    var d = T[k];
+    elT.textContent = d.nume;
+    elS.textContent = d.sursa;
+    elX.textContent = d.text;
+    elW.textContent = 'În carte: ' + d.unde + '. În pagina ta: ' + d.pagina + '.';
+    keys.forEach(function(x){ if (buttons[x]) buttons[x].setAttribute('aria-pressed', String(x === k)); });
+    if (focus && buttons[k]) buttons[k].focus();
+  }
+
+  keys.forEach(function(k, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    var tn = document.createElement('span');
+    tn.className = 'tn';
+    tn.textContent = T[k].nume;
+    var tc = document.createElement('span');
+    tc.className = 'tc';
+    tc.textContent = T[k].scurt || '';
+    b.appendChild(tn);
+    b.appendChild(tc);
+    b.addEventListener('click', function(){ pick(k); });
+    buttons[k] = b;
+    idx.appendChild(b);
+  });
+
+  function fromHash(){
+    var h = location.hash || '';
+    if (h.indexOf('#teorii/') !== 0) return null;
+    var k = h.slice(8);
+    return T[k] ? k : null;
+  }
+
+  var start = fromHash();
+  pick(start || keys[0]);
+  if (start) {
+    var sec = document.getElementById('teorii');
+    if (sec) sec.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', function(){
+    var k = fromHash();
+    if (k) pick(k);
+  });
+
 })();
 </script>
 <script>
@@ -998,5 +1814,59 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   });
 }
 </script>
+<a class="to-top" id="toTop" href="#sus">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  La început
+</a>
+<script>
+// Comanda de pe backend (când pagina e servită sub BASE_PATH, ex. palko.ro/edutale/):
+// backend-ul injectează aici URL-ul relativ/absolut al paginii /comanda. Fără meta (demo static,
+// GitHub Pages) butonul rămâne `mailto:` — demo-ul public nu se schimbă.
+(function () {
+  var cta = document.querySelector('#preturi .price a.btn');
+  if (!cta) return;
+  var original = cta.getAttribute('href');
+  function applyCheckoutLink() {
+    if (window.__EDUTALE_DEMO_COMPLET__) {
+      cta.setAttribute('href', 'mailto:palkotiborg@gmail.com?subject=Feedback%20demo%20EduTale');
+      cta.textContent = 'Trimite feedback';
+      return;
+    }
+    var meta = document.querySelector('meta[name="edutale-checkout-url"]');
+    var url = meta && meta.getAttribute('content');
+    cta.setAttribute('href', url || original);
+  }
+  applyCheckoutLink();
+  if (window.__EDUTALE_QA__) window.__applyCheckoutLink = applyCheckoutLink;
+})();
+</script>
+<script>
+// „La început" apare după primul ecran: după ce ai sărit la o secțiune, drumul înapoi e la un clic.
+(function () {
+  var btn = document.getElementById('toTop');
+  if (!btn) return;
+  var ticking = false;
+  function update() {
+    var show = window.scrollY > window.innerHeight * 0.8;
+    btn.classList.toggle('on', show);
+    btn.setAttribute('aria-hidden', show ? 'false' : 'true');
+    btn.tabIndex = show ? 0 : -1;
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  // „#sus" e hero-ul, iar bara lipicioasă stă deasupra lui în flux: ancora se oprește la 64px.
+  // Aici ducem chiar la începutul paginii, ca să nu rămână bara singură pe ecran.
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#sus');
+  });
+  update();
+})();
+</script>
+
 </body>
 </html>

@@ -1,0 +1,34 @@
+﻿EDUTale — DEMO COMPLET PENTRU FEEDBACK
+======================================
+
+Acesta este un demo local, pentru testare și impresii. Nu este magazinul live: nu se trimit comenzi,
+nu se face nicio plată și nimic din ce scrii nu pleacă undeva anume (numele și alegerile rămân în browser).
+
+CUM ÎL DESCHIZI (din folderul dezarhivat)
+  1. Dezarhivează tot folderul (nu deschide index.html direct din arhivă).
+  2. Dă dublu click pe index.html — se deschide în Chrome, Edge, Firefox sau Safari.
+     Nu muta index.html singur: are nevoie de folderul assets/ de lângă el.
+  3. Dacă browserul întreabă, permite fișierele locale; nu ai nevoie de internet.
+  Varianta de un singur fișier (EDUTale-demo-feedback.html) se deschide direct, fără folder.
+
+CE POȚI ÎNCERCA
+  • Cele 12 povești (butoanele mari din „Alege lupta”): fiecare are 10 scene ilustrate, numele copilului
+    în poveste, pagina părintelui și tema ei. Lipește în adresă ?problem=<id> ca să deschizi direct o
+    poveste: periaj, masa, somn, baie, jucarii, impartire, tranzitii, gradinita, teme, ecran, dimineata, furia.
+  • Fluxul „Începe povestea”: problema → numele și vârsta copilului → cine citește (mama/tata) și cine e
+    eroul (fată/băiat) → universul (13 teme) → cartea. Citește toate cele 10 scene cu „Următoarea”, apoi
+    „La ghid” pentru ghidul complet al părintelui.
+  • Pe copertă poți scrie orice nume (2–14 litere): titlul și povestea se acordă gramatical.
+  • Cele 13 teme schimbă paleta, emblema decorului și misiunea afișată. În demo, ilustrațiile rămân cele
+    ale temei „Micii Supereroi” (singura ilustrată în lotul de producție); în pachetul comandat tema ar
+    schimba și ilustrațiile. Poți combina ?problem=furia&tema=atelierul-robo.
+  • Butonul „Trimite feedback” din secțiunea de preț deschide e-mailul către autor — spune-i ce ai observat.
+
+CE SĂ NE SPUI (cât de concret poți)
+  – pe ce dispozitiv și în ce browser ai testat (telefon/tabletă/laptop);
+  – ce poveste și ce temă ai ales și dacă textul sună bine pentru numele/vârsta aleasă;
+  – ce ți s-a părut greu de înțeles, prea lung, nefiresc sau lipsă;
+  – dacă ai încerca asta cu copilul tău sau cu un copil de această vârstă și ce crezi că s-ar întâmpla;
+  – orice greșeală vizuală (text tăiat, buton care nu merge, imagine nepotrivită).
+
+MULȚUMIM! Demo-ul e un prototip de lucru: exact impresiile tale sincere ne ajută să-l facem mai bun.
